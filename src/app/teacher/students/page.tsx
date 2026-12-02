@@ -15,7 +15,9 @@ import {
     Search,
     Download,
     X,
-    Loader2
+    Loader2,
+    ArrowUpCircle,
+    ArrowRight
 } from "lucide-react";
 import Link from "next/link";
 import * as XLSX from "xlsx";
@@ -39,6 +41,9 @@ export default function StudentManagementPage() {
     const [showImportModal, setShowImportModal] = useState(false);
     const [importError, setImportError] = useState<string | null>(null);
     const fileInputRef = useRef<HTMLInputElement>(null);
+    const [showPromoteModal, setShowPromoteModal] = useState(false);
+    const [promoteFrom, setPromoteFrom] = useState<"X" | "XI">("X");
+    const [isPromoting, setIsPromoting] = useState(false);
 
     useEffect(() => {
         const info = localStorage.getItem("user_info");
@@ -131,6 +136,55 @@ export default function StudentManagementPage() {
         }
     };
 
+    // Ganti tingkat di awal nama kelas, mis. "X TKR 5" -> "XI TKR 5"
+    const nextLevel = (from: "X" | "XI") => (from === "X" ? "XI" : "XII");
+    const levelRegex = (from: "X" | "XI") => new RegExp(`^${from}(?=\\s)`, "i");
+
+    const promotionPlan = (() => {
+        const re = levelRegex(promoteFrom);
+        const counts = new Map<string, number>();
+        students.forEach(s => {
+            const cls = s.class.trim();
+            if (re.test(cls)) counts.set(cls, (counts.get(cls) || 0) + 1);
+        });
+        return Array.from(counts.entries())
+            .sort(([a], [b]) => a.localeCompare(b, 'id', { numeric: true }))
+            .map(([oldClass, count]) => ({
+                oldClass,
+                newClass: oldClass.replace(levelRegex(promoteFrom), nextLevel(promoteFrom)),
+                count
+            }));
+    })();
+
+    const handlePromote = async () => {
+        if (promotionPlan.length === 0) return;
+        const total = promotionPlan.reduce((sum, p) => sum + p.count, 0);
+        if (!window.confirm(`Naikkan ${total} siswa dari kelas ${promoteFrom} ke kelas ${nextLevel(promoteFrom)}?`)) return;
+
+        setIsPromoting(true);
+        const failed: string[] = [];
+        for (const p of promotionPlan) {
+            const ids = students.filter(s => s.class.trim() === p.oldClass).map(s => s.id);
+            const { error } = await supabase
+                .from('students')
+                .update({ class: p.newClass })
+                .in('id', ids);
+            if (error) {
+                console.error(`Gagal menaikkan ${p.oldClass}:`, error);
+                failed.push(p.oldClass);
+            }
+        }
+        setIsPromoting(false);
+        await fetchStudents();
+
+        if (failed.length > 0) {
+            alert(`Sebagian gagal diproses: ${failed.join(', ')}. Silakan coba lagi.`);
+        } else {
+            setShowPromoteModal(false);
+            alert(`Berhasil menaikkan ${total} siswa ke kelas ${nextLevel(promoteFrom)}.`);
+        }
+    };
+
     const downloadTemplate = () => {
         const ws_data = [
             ["Nama", "NISN", "Kelas"],
@@ -200,12 +254,20 @@ export default function StudentManagementPage() {
                             Kelola daftar siswa yang mendapatkan izin akses untuk melakukan _login_ terautentikasi dan mengikuti ujian praktik di sistem ini.
                         </p>
                     </div>
+                    <div className="flex flex-wrap gap-3 mt-2 md:mt-0">
+                    <button
+                        onClick={() => setShowPromoteModal(true)}
+                        className="bg-white hover:bg-emerald-50 text-emerald-700 px-5 py-3 rounded-xl shadow-sm font-bold text-sm flex items-center transition-all uppercase tracking-wide border border-emerald-300"
+                    >
+                        <ArrowUpCircle className="w-4 h-4 mr-2.5" /> Naik Kelas
+                    </button>
                     <button
                         onClick={() => setShowImportModal(true)}
-                        className="bg-indigo-600 hover:bg-indigo-500 text-white px-5 py-3 rounded-xl shadow-[0_0_15px_rgba(79,70,229,0.3)] hover:shadow-[0_0_20px_rgba(79,70,229,0.4)] font-bold text-sm flex items-center transition-all uppercase tracking-wide border border-indigo-500 mt-2 md:mt-0"
+                        className="bg-indigo-600 hover:bg-indigo-500 text-white px-5 py-3 rounded-xl shadow-[0_0_15px_rgba(79,70,229,0.3)] hover:shadow-[0_0_20px_rgba(79,70,229,0.4)] font-bold text-sm flex items-center transition-all uppercase tracking-wide border border-indigo-500"
                     >
                         <Upload className="w-4 h-4 mr-2.5" /> Import Data Excel
                     </button>
+                    </div>
                 </div>
 
                 {/* Filters */}
@@ -349,6 +411,81 @@ export default function StudentManagementPage() {
                                     className="px-5 py-2.5 text-sm font-bold text-slate-600 bg-white border border-slate-200 hover:text-slate-900 hover:bg-slate-50 rounded-xl transition-all shadow-sm"
                                 >
                                     Batalkan Operasi
+                                </button>
+                            </div>
+                        </motion.div>
+                    </div>
+                )}
+            </AnimatePresence>
+            {/* Promote Modal */}
+            <AnimatePresence>
+                {showPromoteModal && (
+                    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm">
+                        <motion.div
+                            initial={{ opacity: 0, scale: 0.95, y: 20 }}
+                            animate={{ opacity: 1, scale: 1, y: 0 }}
+                            exit={{ opacity: 0, scale: 0.95, y: 10 }}
+                            className="bg-white rounded-3xl shadow-2xl w-full max-w-md overflow-hidden border border-slate-200"
+                        >
+                            <div className="p-6 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
+                                <h3 className="text-xl font-bold text-slate-900 font-outfit">Kenaikan Kelas</h3>
+                                <button onClick={() => !isPromoting && setShowPromoteModal(false)} className="text-slate-400 hover:text-slate-700 bg-white hover:bg-slate-100 p-1.5 rounded-full transition-colors border border-slate-200 shadow-sm"><X className="w-5 h-5" /></button>
+                            </div>
+
+                            <div className="p-7">
+                                <div className="grid grid-cols-2 gap-2 mb-6">
+                                    {(["X", "XI"] as const).map(lvl => (
+                                        <button
+                                            key={lvl}
+                                            disabled={isPromoting}
+                                            onClick={() => setPromoteFrom(lvl)}
+                                            className={`py-2.5 rounded-xl text-sm font-bold border transition-all ${promoteFrom === lvl ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}`}
+                                        >
+                                            Kelas {lvl} → {nextLevel(lvl)}
+                                        </button>
+                                    ))}
+                                </div>
+
+                                {promotionPlan.length > 0 ? (
+                                    <div className="border border-slate-200 rounded-2xl divide-y divide-slate-100 max-h-64 overflow-y-auto">
+                                        {promotionPlan.map(p => (
+                                            <div key={p.oldClass} className="flex items-center justify-between px-4 py-3 text-sm">
+                                                <div className="flex items-center gap-2 font-semibold text-slate-700">
+                                                    <span className="bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-md">{p.oldClass}</span>
+                                                    <ArrowRight className="w-4 h-4 text-slate-400" />
+                                                    <span className="bg-emerald-50 border border-emerald-200 text-emerald-700 px-2 py-0.5 rounded-md">{p.newClass}</span>
+                                                </div>
+                                                <span className="text-slate-500 font-medium">{p.count} siswa</span>
+                                            </div>
+                                        ))}
+                                    </div>
+                                ) : (
+                                    <p className="text-sm text-slate-500 text-center py-6">Tidak ada siswa di kelas {promoteFrom}.</p>
+                                )}
+
+                                {promoteFrom === "X" && students.some(s => /^XI\s/i.test(s.class.trim())) && (
+                                    <div className="mt-5 p-4 bg-amber-50 border border-amber-200 rounded-xl flex items-start text-amber-800 gap-3">
+                                        <AlertCircle className="w-5 h-5 flex-shrink-0 mt-0.5" />
+                                        <p className="text-xs font-medium leading-relaxed">Masih ada siswa kelas XI. Sebaiknya naikkan kelas XI → XII terlebih dahulu agar tidak tercampur.</p>
+                                    </div>
+                                )}
+                            </div>
+
+                            <div className="p-6 bg-slate-50/80 border-t border-slate-100 flex justify-end gap-3">
+                                <button
+                                    onClick={() => setShowPromoteModal(false)}
+                                    disabled={isPromoting}
+                                    className="px-5 py-2.5 text-sm font-bold text-slate-600 bg-white border border-slate-200 hover:text-slate-900 hover:bg-slate-50 rounded-xl transition-all shadow-sm"
+                                >
+                                    Batal
+                                </button>
+                                <button
+                                    onClick={handlePromote}
+                                    disabled={isPromoting || promotionPlan.length === 0}
+                                    className="px-5 py-2.5 text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 disabled:cursor-not-allowed rounded-xl transition-all shadow-sm flex items-center"
+                                >
+                                    {isPromoting ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <ArrowUpCircle className="w-4 h-4 mr-2" />}
+                                    Naikkan Kelas
                                 </button>
                             </div>
                         </motion.div>
