@@ -221,6 +221,10 @@ export default function EditExamPage({ params: paramsPromise }: { params: Promis
                                     className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 outline-none focus:bg-white focus:border-indigo-400 focus:ring-4 focus:ring-indigo-500/10 transition-all text-slate-900 text-sm font-medium shadow-sm appearance-none bg-white font-medium"
                                 >
                                     <option value="Semua Kelas">Semua Kelas</option>
+                                    {/* Kelas lama (mis. sebelum naik kelas) yang sudah tidak punya siswa tetap ditampilkan agar pilihan sesuai data */}
+                                    {targetClass !== "Semua Kelas" && !availableClasses.includes(targetClass) && (
+                                        <option value={targetClass}>{targetClass} (tidak ada siswa)</option>
+                                    )}
                                     {availableClasses.map((cls) => (
                                         <option key={cls} value={cls}>{cls}</option>
                                     ))}
