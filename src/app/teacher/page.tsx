@@ -8,8 +8,10 @@ import Link from "next/link";
 import * as XLSX from "xlsx";
 import { useAppStore, Submission } from "@/lib/dataStore";
 
+import { useSupervisorGuard } from "@/lib/useRole";
 // Mock data submissions
 export default function TeacherDashboard() {
+    useSupervisorGuard();
     const router = useRouter();
     const [filter, setFilter] = useState<"all" | "pending" | "graded" | "missing">("all");
     const [classFilter, setClassFilter] = useState<string>("all");

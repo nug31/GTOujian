@@ -23,6 +23,7 @@ import Link from "next/link";
 import * as XLSX from "xlsx";
 import { supabase } from "@/lib/supabase";
 
+import { useSupervisorGuard } from "@/lib/useRole";
 interface Student {
     id: string;
     name: string;
@@ -32,6 +33,7 @@ interface Student {
 }
 
 export default function StudentManagementPage() {
+    useSupervisorGuard();
     const router = useRouter();
     const [students, setStudents] = useState<Student[]>([]);
     const [teacherName, setTeacherName] = useState("Guru GTO");

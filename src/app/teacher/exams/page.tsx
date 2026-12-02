@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { Wrench, LogOut, FileText, Search, Plus, Edit2, Trash2, Power, Loader2 } from "lucide-react";
 import Link from "next/link";
 import { useAppStore } from "@/lib/dataStore";
+import { useUserRole } from "@/lib/useRole";
 
 export default function TeacherExamsDashboard() {
     const router = useRouter();
@@ -13,12 +14,14 @@ export default function TeacherExamsDashboard() {
     const [teacherName, setTeacherName] = useState("Guru GTO");
     const { exams, deleteExam, updateExam, fetchExams, isLoading } = useAppStore();
     const [togglingId, setTogglingId] = useState<string | null>(null);
+    const role = useUserRole();
+    const isSupervisor = role === "supervisor";
 
     useEffect(() => {
         const info = localStorage.getItem("user_info");
         if (info) {
             const parsed = JSON.parse(info);
-            if (parsed.role === "teacher") setTeacherName(parsed.name);
+            if (parsed.role === "teacher" || parsed.role === "supervisor") setTeacherName(parsed.name);
         }
         fetchExams();
     }, [fetchExams]);
@@ -60,13 +63,13 @@ export default function TeacherExamsDashboard() {
                         </div>
                         <div>
                             <span className="font-bold text-xl tracking-tighter text-slate-900 font-outfit text-primary-600">GTO</span>
-                            <span className="ml-2 bg-slate-100 text-slate-900 border border-slate-300/60 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">Dashboard Guru</span>
+                            <span className="ml-2 bg-slate-100 text-slate-900 border border-slate-300/60 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">{isSupervisor ? "Dashboard Pengawas" : "Dashboard Guru"}</span>
                         </div>
                     </div>
                     <div className="flex items-center gap-5">
                         <div className="text-right hidden sm:block">
                             <p className="text-sm font-bold text-slate-800">{teacherName}</p>
-                            <p className="text-xs text-slate-500 font-medium">Administrator Penilaian</p>
+                            <p className="text-xs text-slate-500 font-medium">{isSupervisor ? "Pengawas Ujian" : "Administrator Penilaian"}</p>
                         </div>
                         <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-slate-900 to-slate-700 text-white flex items-center justify-center font-bold text-sm shadow-md ring-2 ring-white">
                             {teacherName.charAt(0)}
@@ -87,25 +90,27 @@ export default function TeacherExamsDashboard() {
                 {/* Tabs Navigation */}
                 <div className="mb-8 border-b border-slate-200">
                     <nav className="-mb-px flex space-x-8 overflow-x-auto hidden-scrollbar">
-                        <Link href="/teacher" className="border-transparent text-slate-500 hover:text-slate-800 hover:border-slate-300 whitespace-nowrap pb-4 px-1 border-b-2 font-medium text-sm transition-colors">Validasi & Penilaian</Link>
-                        <Link href="/teacher/exams" className="border-slate-900 text-slate-900 whitespace-nowrap pb-4 px-1 border-b-2 font-bold text-sm tracking-wide">Bank Soal Ujian</Link>
-                        <Link href="/teacher/students" className="border-transparent text-slate-500 hover:text-slate-800 hover:border-slate-300 whitespace-nowrap pb-4 px-1 border-b-2 font-medium text-sm transition-colors">Data Entitas Siswa</Link>
+                        {!isSupervisor && <Link href="/teacher" className="border-transparent text-slate-500 hover:text-slate-800 hover:border-slate-300 whitespace-nowrap pb-4 px-1 border-b-2 font-medium text-sm transition-colors">Validasi & Penilaian</Link>}
+                        <Link href="/teacher/exams" className="border-slate-900 text-slate-900 whitespace-nowrap pb-4 px-1 border-b-2 font-bold text-sm tracking-wide">{isSupervisor ? "Monitor Ujian" : "Bank Soal Ujian"}</Link>
+                        {!isSupervisor && <Link href="/teacher/students" className="border-transparent text-slate-500 hover:text-slate-800 hover:border-slate-300 whitespace-nowrap pb-4 px-1 border-b-2 font-medium text-sm transition-colors">Data Entitas Siswa</Link>}
                     </nav>
                 </div>
 
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8">
                     <div>
-                        <h1 className="text-3xl font-bold text-slate-900 tracking-tight font-outfit">Manajemen Bank Soal</h1>
+                        <h1 className="text-3xl font-bold text-slate-900 tracking-tight font-outfit">{isSupervisor ? "Monitor Ujian" : "Manajemen Bank Soal"}</h1>
                         <p className="text-slate-500 mt-2 text-sm leading-relaxed max-w-xl">
-                            Kelola _blueprint_ ujian praktik, tentukan durasi pengerjaan, dan pantau status soal sebelum diujikan secara serentak.
+                            {isSupervisor
+                                ? "Pilih ujian yang sedang aktif lalu buka Live Monitor Radar untuk mengawasi peserta secara langsung."
+                                : "Kelola _blueprint_ ujian praktik, tentukan durasi pengerjaan, dan pantau status soal sebelum diujikan secara serentak."}
                         </p>
                     </div>
-                    <button
+                    {!isSupervisor && <button
                         onClick={() => router.push("/teacher/exams/new")}
                         className="bg-slate-900 hover:bg-slate-700 text-white px-5 py-3 rounded-xl shadow-[0_0_15px_rgba(15,23,42,0.3)] hover:shadow-[0_0_20px_rgba(15,23,42,0.4)] font-bold text-sm flex items-center transition-all uppercase tracking-wide border border-slate-700 mt-2 md:mt-0"
                     >
                         <Plus className="w-4 h-4 mr-2.5" /> Rakit Soal Baru
-                    </button>
+                    </button>}
                 </div>
 
                 {/* Filters and Search */}
@@ -144,6 +149,11 @@ export default function TeacherExamsDashboard() {
                                             <div className="flex items-center text-slate-900 bg-slate-100 px-3 py-1.5 rounded-lg text-xs font-bold border border-slate-200/50">
                                                 <FileText className="w-4 h-4 mr-2" /> Paket Soal Praktik
                                             </div>
+                                            {isSupervisor ? (
+                                                <span className={`text-[10px] px-2.5 py-1 rounded-md font-bold uppercase tracking-wider border ${exam.status === "Aktif" ? "bg-green-50 text-green-700 border-green-200" : "bg-slate-100 text-slate-500 border-slate-200"}`}>
+                                                    {exam.status === "Aktif" ? "Aktif" : "Non-Aktif"}
+                                                </span>
+                                            ) : (
                                             <button
                                                 onClick={() => handleToggleStatus(exam.id, exam.status)}
                                                 disabled={togglingId === exam.id}
@@ -154,11 +164,12 @@ export default function TeacherExamsDashboard() {
                                                     {exam.status === "Aktif" ? "Aktif" : "Non-Aktif"}
                                                 </span>
                                                 <span className={`relative inline-flex h-5 w-9 flex-shrink-0 items-center rounded-full border transition-colors ${exam.status === "Aktif" ? "bg-green-500 border-green-500" : "bg-slate-200 border-slate-300"}`}>
-                                                    <span className={`inline-flex h-4 w-4 items-center justify-center rounded-full bg-white/60 shadow transition-transform ${exam.status === "Aktif" ? "translate-x-4" : "translate-x-0.5"}`}>
+                                                    <span className={`inline-flex h-4 w-4 items-center justify-center rounded-full bg-white shadow transition-transform ${exam.status === "Aktif" ? "translate-x-4" : "translate-x-0.5"}`}>
                                                         {togglingId === exam.id && <Loader2 className="w-3 h-3 animate-spin text-slate-400" />}
                                                     </span>
                                                 </span>
                                             </button>
+                                            )}
                                         </div>
                                         <h3 className="text-xl font-bold text-slate-900 mb-2.5 line-clamp-2 leading-tight font-outfit group-hover:text-slate-900 transition-colors">{exam.title}</h3>
                                         <p className="text-slate-500 text-sm mb-6 line-clamp-3 leading-relaxed">{exam.description || "Tidak ada deksripsi khusus untuk paket soal ini."}</p>
@@ -185,6 +196,8 @@ export default function TeacherExamsDashboard() {
                                             >
                                                 Live Monitor Radar
                                             </button>
+                                        ) : isSupervisor ? (
+                                            <div className="flex-1 text-center text-xs font-bold text-slate-400 uppercase tracking-wide py-2.5">Soal Non-Aktif</div>
                                         ) : (
                                             <button
                                                 onClick={() => handleToggleStatus(exam.id, exam.status)}
@@ -194,6 +207,7 @@ export default function TeacherExamsDashboard() {
                                                 <Power className="w-4 h-4 mr-2" /> Aktifkan Soal
                                             </button>
                                         )}
+                                        {!isSupervisor && <>
                                         <button
                                             onClick={() => router.push(`/teacher/exams/${exam.id}/edit`)}
                                             className={`flex-none px-3 bg-slate-100 border border-slate-200 hover:bg-white hover:border-slate-400 hover:text-slate-900 hover:shadow-sm text-slate-600 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center justify-center`}
@@ -207,6 +221,7 @@ export default function TeacherExamsDashboard() {
                                         >
                                             <Trash2 className="w-4 h-4" />
                                         </button>
+                                        </>}
                                     </div>
                                 </div>
                             </motion.div>

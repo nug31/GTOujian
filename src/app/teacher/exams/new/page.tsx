@@ -7,7 +7,9 @@ import { motion } from "framer-motion";
 import { useAppStore } from "@/lib/dataStore";
 import { supabase } from "@/lib/supabase";
 
+import { useSupervisorGuard } from "@/lib/useRole";
 export default function NewExamPage() {
+    useSupervisorGuard();
     const router = useRouter();
 
     const [title, setTitle] = useState("");

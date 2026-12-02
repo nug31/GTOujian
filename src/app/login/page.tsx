@@ -59,11 +59,12 @@ export default function LoginPage() {
                     throw new Error("Username atau Password guru salah.");
                 }
 
+                const isSupervisor = data.role === "supervisor";
                 localStorage.setItem("user_info", JSON.stringify({
                     name: data.name,
-                    role: "teacher"
+                    role: isSupervisor ? "supervisor" : "teacher"
                 }));
-                router.push("/teacher");
+                router.push(isSupervisor ? "/teacher/exams" : "/teacher");
             }
         } catch (err: any) {
             setError(err.message);

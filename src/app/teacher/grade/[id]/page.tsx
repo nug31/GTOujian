@@ -6,7 +6,9 @@ import { ArrowLeft, CheckCircle2, AlertCircle, Save, ExternalLink, Loader2 } fro
 import { motion } from "framer-motion";
 import { useAppStore } from "@/lib/dataStore";
 
+import { useSupervisorGuard } from "@/lib/useRole";
 export default function GradePage({ params: paramsPromise }: { params: Promise<{ id: string }> }) {
+    useSupervisorGuard();
     const params = use(paramsPromise);
     const router = useRouter();
     const { submissions, exams, updateSubmission, fetchSubmissions, fetchExams } = useAppStore();
