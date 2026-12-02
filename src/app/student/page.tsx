@@ -30,6 +30,36 @@ export default function StudentDashboard() {
     }, [fetchExams, fetchSubmissions]);
 
     const [userInfo, setUserInfo] = useState<{ name: string, nisn: string, class: string } | null>(null);
+    // Jam berjalan untuk menghitung sisa waktu ujian yang sudah dibuka (null sampai di browser, hindari hydration mismatch)
+    const [now, setNow] = useState<number | null>(null);
+
+    useEffect(() => {
+        setNow(Date.now());
+        const timer = setInterval(() => setNow(Date.now()), 1000);
+        return () => clearInterval(timer);
+    }, []);
+
+    // Sisa waktu (detik) untuk ujian yang sudah dibuka di perangkat ini; null jika belum dibuka / tanpa batas waktu
+    const getRemainingSeconds = (examId: string, duration: string): number | null => {
+        if (now === null) return null;
+        const durationStr = duration.toLowerCase();
+        if (durationStr.includes('tanpa batas waktu')) return null;
+        let stored: string | null = null;
+        try { stored = localStorage.getItem(`exam_start_${examId}`); } catch { return null; }
+        if (!stored) return null;
+        const num = parseInt(durationStr.replace(/[^0-9]/g, '')) || 120;
+        const totalSeconds = durationStr.includes('jam') ? num * 3600 : num * 60;
+        const elapsed = Math.floor((now - parseInt(stored)) / 1000);
+        return Math.max(0, totalSeconds - elapsed);
+    };
+
+    const formatRemaining = (sec: number) => {
+        const h = Math.floor(sec / 3600);
+        const m = Math.floor((sec % 3600) / 60);
+        const sVal = sec % 60;
+        const pad = (n: number) => n.toString().padStart(2, '0');
+        return h > 0 ? `${h}:${pad(m)}:${pad(sVal)}` : `${pad(m)}:${pad(sVal)}`;
+    };
 
     useEffect(() => {
         const info = localStorage.getItem("user_info");
@@ -173,6 +203,7 @@ export default function StudentDashboard() {
                             .map((exam, index) => {
                                 const submitted = hasSubmitted(exam.id);
                                 const isActive = exam.status === "Aktif" && !submitted;
+                                const remaining = !submitted ? getRemainingSeconds(exam.id, exam.duration) : null;
 
                                 return (
                                     <motion.div
@@ -198,7 +229,7 @@ export default function StudentDashboard() {
                                                             </span>
                                                         ) : (
                                                             <span className="flex items-center text-[10px] font-bold text-blue-700 bg-blue-50 border border-blue-200/60 px-2.5 py-1 rounded-md uppercase tracking-wider whitespace-nowrap shadow-sm">
-                                                                Belum Dikerjakan
+                                                                {remaining !== null ? "Sedang Dikerjakan" : "Belum Dikerjakan"}
                                                             </span>
                                                         )}
                                                         {exam.isRemedial && (
@@ -213,10 +244,21 @@ export default function StudentDashboard() {
                                                     {exam.description || "Instruksi pengerjaan lebih detail akan ditampilkan setelah Anda memulai ujian."}
                                                 </p>
 
-                                                <div className="flex items-center text-slate-600 bg-slate-50 px-3 py-2 rounded-lg border border-slate-100 col-span-2 justify-center">
-                                                    <Clock className="w-4 h-4 mr-2 text-blue-500" />
-                                                    <span>Waktu Pengerjaan: {exam.duration}</span>
-                                                </div>
+                                                {remaining !== null ? (
+                                                    <div className={`flex items-center px-3 py-2 rounded-lg border col-span-2 justify-center font-bold ${remaining === 0 ? "text-red-700 bg-red-50 border-red-200" : remaining <= 600 ? "text-amber-700 bg-amber-50 border-amber-200" : "text-blue-700 bg-blue-50 border-blue-200"}`}>
+                                                        <Clock className="w-4 h-4 mr-2" />
+                                                        {remaining === 0 ? (
+                                                            <span>Waktu Habis — segera kirim jawaban</span>
+                                                        ) : (
+                                                            <span>Sisa Waktu: <span className="font-mono tabular-nums">{formatRemaining(remaining)}</span></span>
+                                                        )}
+                                                    </div>
+                                                ) : (
+                                                    <div className="flex items-center text-slate-600 bg-slate-50 px-3 py-2 rounded-lg border border-slate-100 col-span-2 justify-center">
+                                                        <Clock className="w-4 h-4 mr-2 text-blue-500" />
+                                                        <span>Waktu Pengerjaan: {exam.duration}</span>
+                                                    </div>
+                                                )}
                                             </div>
 
                                             <div className={`p-5 flex-none ${isActive ? "bg-white border-t border-slate-100" : "bg-slate-50 border-t border-slate-200"}`}>
@@ -225,7 +267,7 @@ export default function StudentDashboard() {
                                                         onClick={() => router.push(`/student/exam/${exam.id}`)}
                                                         className="w-full flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-500 text-white py-3.5 px-4 rounded-xl font-bold transition-all shadow-[0_0_15px_rgba(37,99,235,0.3)] hover:shadow-[0_0_20px_rgba(37,99,235,0.4)] uppercase tracking-wide text-sm border border-blue-500"
                                                     >
-                                                        Mulai Misi Praktik <ChevronRight className="w-4 h-4" />
+                                                        {remaining !== null ? "Lanjutkan Misi Praktik" : "Mulai Misi Praktik"} <ChevronRight className="w-4 h-4" />
                                                     </button>
                                                 ) : (
                                                     <div className="flex justify-between items-center w-full px-2 py-1.5 bg-white rounded-xl border border-slate-200 shadow-sm">
