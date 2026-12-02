@@ -44,8 +44,7 @@ export default function ExamPage({ params: paramsPromise }: { params: Promise<{ 
     const [submitError, setSubmitError] = useState<string | null>(null);
     const [submitSuccess, setSubmitSuccess] = useState(false);
 
-    // Anti-Cheat (Tab Switching) & Theory Answers
-    const [tabSwitches, setTabSwitches] = useState(0);
+    // Theory Answers
     const [answers, setAnswers] = useState<Record<string, string>>({});
 
     // Set duration and handle persistence
@@ -195,26 +194,6 @@ export default function ExamPage({ params: paramsPromise }: { params: Promise<{ 
         };
     }, [examStarted, submitted]);
 
-    // Anti-Cheat: Detect Tab Switching / Visibility Change
-    useEffect(() => {
-        if (!examStarted || submitted || !exam) return;
-
-        const handleVisibilityChange = () => {
-            if (document.hidden) {
-                setTabSwitches(prev => prev + 1);
-                // Optional: Play alert sound or show subtle warning if needed
-            } else {
-                // When coming back to tab, show alert if it's a theory/logic test
-                if (exam.examType === 'theory') {
-                    setLiveWarning("Sistem mendeteksi Anda meninggalkan halaman ujian. Aktivitas ini dicatat sebagai upaya pelanggaran.");
-                }
-            }
-        };
-
-        document.addEventListener("visibilitychange", handleVisibilityChange);
-        return () => document.removeEventListener("visibilitychange", handleVisibilityChange);
-    }, [examStarted, submitted, exam?.examType]);
-
     // Countdown Audio & Visual Alerts
     useEffect(() => {
         if (!examStarted || submitted || isUnlimited) return;
@@ -305,7 +284,6 @@ export default function ExamPage({ params: paramsPromise }: { params: Promise<{ 
                 onshapeLink: exam.examType === 'theory' ? 'Logic/Theory Test (No Link)' : onshapeLink,
                 isLate: timeLeft <= 0,
                 studentClass: userInfo?.class,
-                tabSwitches: tabSwitches,
                 answers: exam.examType === 'theory' ? answers : undefined
             });
 
@@ -456,7 +434,7 @@ export default function ExamPage({ params: paramsPromise }: { params: Promise<{ 
                                         exam.examType === 'theory' ? "Dilarang membuka tab baru atau mencari jawaban di internet." : "Buka lembar kerja Onshape di tab baru secara terpisah.",
                                         exam.examType === 'theory' ? "Pastikan seluruh pertanyaan terjawab di kolom yang tersedia." : "Gunakan Onshape untuk menyelesaikan tugas desain 3D.",
                                         "Dilarang menutup atau me-refresh halaman penjagaan ini.",
-                                        exam.examType === 'theory' ? "Peringatan akan muncul otomatis jika Anda pindah tab." : "Lampirkan link dokumen jawaban Anda sebelum timer habis.",
+                                        exam.examType === 'theory' ? "Jawab dengan teliti sebelum waktu habis." : "Lampirkan link dokumen jawaban Anda sebelum timer habis.",
                                         exam.examType === 'theory' ? "Klik tombol kirim setelah selesai mengerjakan." : "Pastikan link sharing Onshape sudah aktif sebelum dikirim.",
                                     ].map((rule, i) => (
                                         <li key={i} className="flex items-start gap-3 text-sm text-slate-300">
@@ -662,13 +640,6 @@ export default function ExamPage({ params: paramsPromise }: { params: Promise<{ 
                                         <div className="bg-amber-950/20 rounded-lg p-3.5 flex items-start mb-6 border border-amber-500/20">
                                             <AlertCircle className="w-4 h-4 text-amber-500 mr-2.5 mt-0.5 flex-shrink-0" />
                                             <p className="text-xs text-amber-200/80 leading-relaxed">Sistem tidak dapat menilai tautan privat. Pastikan mode pembagian publik telah diaktifkan, atau risiko pengurangan poin berlaku.</p>
-                                        </div>
-                                    )}
-
-                                    {tabSwitches > 0 && (
-                                        <div className="bg-red-950/20 rounded-lg p-3.5 flex items-start mb-6 border border-red-500/20">
-                                            <ShieldAlert className="w-4 h-4 text-red-500 mr-2.5 mt-0.5 flex-shrink-0" />
-                                            <p className="text-xs text-red-200/80 font-bold">Terdeteksi {tabSwitches} kali perpindahan tab. Tindakan ini telah dilaporkan.</p>
                                         </div>
                                     )}
 
