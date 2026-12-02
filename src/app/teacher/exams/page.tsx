@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { useRouter } from "next/navigation";
-import { Wrench, LogOut, FileText, Search, Plus, Edit2, Trash2 } from "lucide-react";
+import { Wrench, LogOut, FileText, Search, Plus, Edit2, Trash2, Power, Loader2 } from "lucide-react";
 import Link from "next/link";
 import { useAppStore } from "@/lib/dataStore";
 
@@ -11,7 +11,8 @@ export default function TeacherExamsDashboard() {
     const router = useRouter();
     const [searchQuery, setSearchQuery] = useState("");
     const [teacherName, setTeacherName] = useState("Guru GTO");
-    const { exams, deleteExam, fetchExams, isLoading } = useAppStore();
+    const { exams, deleteExam, updateExam, fetchExams, isLoading } = useAppStore();
+    const [togglingId, setTogglingId] = useState<string | null>(null);
 
     useEffect(() => {
         const info = localStorage.getItem("user_info");
@@ -25,6 +26,18 @@ export default function TeacherExamsDashboard() {
     const handleDelete = async (id: string) => {
         if (window.confirm("Apakah Anda yakin ingin menghapus soal ujian ini?")) {
             await deleteExam(id);
+        }
+    };
+
+    const handleToggleStatus = async (id: string, currentStatus: string) => {
+        const nextStatus = currentStatus === "Aktif" ? "Selesai" : "Aktif";
+        setTogglingId(id);
+        await updateExam(id, { status: nextStatus });
+        setTogglingId(null);
+        // updateExam tidak melempar error; cek apakah status benar-benar berubah
+        const updated = useAppStore.getState().exams.find(e => e.id === id);
+        if (updated?.status !== nextStatus) {
+            alert("Gagal mengubah status soal. Silakan coba lagi.");
         }
     };
 
@@ -131,10 +144,21 @@ export default function TeacherExamsDashboard() {
                                             <div className="flex items-center text-indigo-600 bg-indigo-50 px-3 py-1.5 rounded-lg text-xs font-bold border border-indigo-100/50">
                                                 <FileText className="w-4 h-4 mr-2" /> Paket Soal Praktik
                                             </div>
-                                            <span className={`text-[10px] px-2.5 py-1 rounded-md font-bold uppercase tracking-wider border shadow-sm ${exam.status === "Aktif" ? "bg-green-50 text-green-700 border-green-200" : "bg-slate-100 text-slate-600 border-slate-200"
-                                                }`}>
-                                                {exam.status}
-                                            </span>
+                                            <button
+                                                onClick={() => handleToggleStatus(exam.id, exam.status)}
+                                                disabled={togglingId === exam.id}
+                                                title={exam.status === "Aktif" ? "Klik untuk menonaktifkan soal" : "Klik untuk mengaktifkan soal"}
+                                                className="flex items-center gap-2 group/toggle disabled:opacity-60 disabled:cursor-wait"
+                                            >
+                                                <span className={`text-[10px] font-bold uppercase tracking-wider ${exam.status === "Aktif" ? "text-green-700" : "text-slate-500"}`}>
+                                                    {exam.status === "Aktif" ? "Aktif" : "Non-Aktif"}
+                                                </span>
+                                                <span className={`relative inline-flex h-5 w-9 flex-shrink-0 items-center rounded-full border transition-colors ${exam.status === "Aktif" ? "bg-green-500 border-green-500" : "bg-slate-200 border-slate-300"}`}>
+                                                    <span className={`inline-flex h-4 w-4 items-center justify-center rounded-full bg-white shadow transition-transform ${exam.status === "Aktif" ? "translate-x-4" : "translate-x-0.5"}`}>
+                                                        {togglingId === exam.id && <Loader2 className="w-3 h-3 animate-spin text-slate-400" />}
+                                                    </span>
+                                                </span>
+                                            </button>
                                         </div>
                                         <h3 className="text-xl font-bold text-slate-900 mb-2.5 line-clamp-2 leading-tight font-outfit group-hover:text-indigo-700 transition-colors">{exam.title}</h3>
                                         <p className="text-slate-500 text-sm mb-6 line-clamp-3 leading-relaxed">{exam.description || "Tidak ada deksripsi khusus untuk paket soal ini."}</p>
@@ -154,19 +178,27 @@ export default function TeacherExamsDashboard() {
                                         </div>
                                     </div>
                                     <div className="border-t border-slate-100 bg-slate-50/50 p-4 flex gap-2.5 items-center justify-between">
-                                        {exam.status === "Aktif" && (
+                                        {exam.status === "Aktif" ? (
                                             <button
                                                 onClick={() => router.push(`/teacher/exams/${exam.id}/monitor`)}
                                                 className="bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center justify-center flex-1 shadow-[0_0_15px_rgba(79,70,229,0.3)] hover:shadow-[0_0_20px_rgba(79,70,229,0.4)] uppercase tracking-wide border border-indigo-500"
                                             >
                                                 Live Monitor Radar
                                             </button>
+                                        ) : (
+                                            <button
+                                                onClick={() => handleToggleStatus(exam.id, exam.status)}
+                                                disabled={togglingId === exam.id}
+                                                className="bg-white hover:bg-green-50 text-green-700 px-4 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center justify-center flex-1 uppercase tracking-wide border border-green-300 disabled:opacity-60"
+                                            >
+                                                <Power className="w-4 h-4 mr-2" /> Aktifkan Soal
+                                            </button>
                                         )}
                                         <button
                                             onClick={() => router.push(`/teacher/exams/${exam.id}/edit`)}
-                                            className={`${exam.status === "Aktif" ? "flex-none px-3" : "flex-1"} bg-slate-100 border border-slate-200 hover:bg-white hover:border-indigo-300 hover:text-indigo-600 hover:shadow-sm text-slate-600 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center justify-center`}
+                                            className={`flex-none px-3 bg-slate-100 border border-slate-200 hover:bg-white hover:border-indigo-300 hover:text-indigo-600 hover:shadow-sm text-slate-600 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center justify-center`}
                                         >
-                                            <Edit2 className="w-4 h-4" /> {exam.status !== "Aktif" && <span className="ml-2 uppercase tracking-wide">Edit Komponen Induk</span>}
+                                            <Edit2 className="w-4 h-4" />
                                         </button>
                                         <button
                                             onClick={() => handleDelete(exam.id)}

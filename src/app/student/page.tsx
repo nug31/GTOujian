@@ -134,6 +134,9 @@ export default function StudentDashboard() {
                     ) : (
                         exams
                             .filter(exam => {
+                                // 0. Soal non-aktif disembunyikan, kecuali siswa sudah mengumpulkan (agar nilai tetap terlihat)
+                                if (exam.status !== "Aktif" && !hasSubmitted(exam.id)) return false;
+
                                 // 1. Basic class filter
                                 if (exam.targetClass && exam.targetClass !== "Semua Kelas" && exam.targetClass !== userInfo?.class) return false;
 
@@ -157,6 +160,7 @@ export default function StudentDashboard() {
                                     const otherExams = exams.filter(e => 
                                         e.id !== exam.id && 
                                         !e.isFinalExam && 
+                                        e.status === "Aktif" && 
                                         (e.targetClass === "Semua Kelas" || !e.targetClass || e.targetClass === userInfo?.class)
                                     );
                                     
@@ -188,7 +192,7 @@ export default function StudentDashboard() {
                                                 <div className="flex justify-between items-start mb-5">
                                                     <h2 className="text-xl font-bold text-slate-900 line-clamp-2 leading-tight font-outfit group-hover:text-blue-700 transition-colors pr-4">{exam.title}</h2>
                                                     <div className="flex flex-col gap-1 items-end">
-                                                        {submitted || exam.status === "Selesai" ? (
+                                                        {submitted ? (
                                                             <span className="flex items-center text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200/60 px-2.5 py-1 rounded-md uppercase tracking-wider whitespace-nowrap shadow-sm">
                                                                 <CheckCircle2 className="w-3.5 h-3.5 mr-1" /> Sukses
                                                             </span>

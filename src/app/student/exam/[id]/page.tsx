@@ -333,6 +333,16 @@ export default function ExamPage({ params: paramsPromise }: { params: Promise<{ 
 
     if (!exam) return <div className="p-10 text-center">Soal tidak ditemukan.</div>;
 
+    if (exam.status !== "Aktif" && !examStarted && !submitted) {
+        return (
+            <div className="min-h-screen flex flex-col items-center justify-center gap-4 p-10 text-center bg-slate-50">
+                <p className="text-lg font-bold text-slate-800">Soal ini sedang tidak aktif.</p>
+                <p className="text-sm text-slate-500">Silakan hubungi guru Anda.</p>
+                <button onClick={() => router.push("/student")} className="px-5 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-bold">Kembali ke Dashboard</button>
+            </div>
+        );
+    }
+
     return (
         <div className="min-h-screen bg-slate-950 flex flex-col lg:h-screen lg:max-h-screen lg:overflow-hidden relative text-slate-200">
             {/* Dark background decorations */}
