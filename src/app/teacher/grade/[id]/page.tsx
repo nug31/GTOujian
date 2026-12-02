@@ -70,9 +70,9 @@ export default function GradePage({ params: paramsPromise }: { params: Promise<{
 
     if (!submission) {
         return (
-            <div className="min-h-screen bg-slate-50 flex items-center justify-center">
+            <div className="min-h-screen glass-bg flex items-center justify-center">
                 <div className="text-center">
-                    <Loader2 className="w-10 h-10 animate-spin text-indigo-600 mx-auto mb-4" />
+                    <Loader2 className="w-10 h-10 animate-spin text-slate-900 mx-auto mb-4" />
                     <p className="text-slate-600 font-medium">Memuat data pengumpulan...</p>
                 </div>
             </div>
@@ -80,7 +80,7 @@ export default function GradePage({ params: paramsPromise }: { params: Promise<{
     }
 
     return (
-        <div className="min-h-screen bg-slate-50 flex flex-col h-screen max-h-screen overflow-hidden">
+        <div className="min-h-screen glass-bg flex flex-col h-screen max-h-screen overflow-hidden">
             {/* Top navbar */}
             <header className="bg-slate-900 border-b border-slate-800 text-white flex-shrink-0">
                 <div className="px-4 sm:px-6 h-16 flex items-center justify-between">
@@ -119,7 +119,7 @@ export default function GradePage({ params: paramsPromise }: { params: Promise<{
                     <div className="absolute top-4 left-4 right-4 z-10 bg-white/90 backdrop-blur-sm p-3 rounded-lg border border-slate-200 shadow-sm flex justify-between items-center">
                         <div className="flex items-center text-sm">
                             <span className="font-semibold text-slate-700 mr-2">Link Siswa:</span>
-                            <span className="text-blue-600 truncate max-w-xs sm:max-w-sm font-mono">{submission.onshapeLink}</span>
+                            <span className="text-slate-900 truncate max-w-xs sm:max-w-sm font-mono">{submission.onshapeLink}</span>
                         </div>
                         <a
                             href={submission.onshapeLink}
@@ -138,7 +138,7 @@ export default function GradePage({ params: paramsPromise }: { params: Promise<{
 
                         <div className="z-10 text-center w-full px-10">
                             {exam?.imageUrl ? (
-                                <div className="max-w-2xl mx-auto bg-white p-2 rounded-xl shadow-lg border-4 border-slate-400/50 group relative">
+                                <div className="max-w-2xl mx-auto bg-white/60 p-2 rounded-xl shadow-lg border-4 border-slate-400/50 group relative">
                                     <img
                                         src={exam.imageUrl}
                                         alt="Blueprint Soal"
@@ -148,11 +148,11 @@ export default function GradePage({ params: paramsPromise }: { params: Promise<{
                                 </div>
                             ) : (
                                 <>
-                                    <div className="w-48 h-48 border-8 border-indigo-400/50 rounded-full mx-auto relative animate-pulse shadow-2xl">
-                                        <div className="absolute inset-0 m-auto w-10 h-10 border-4 border-indigo-400/50 rounded-full" />
-                                        <div className="absolute top-0 bottom-0 left-1/2 w-3 bg-indigo-400/30 -translate-x-1/2 transform rotate-0" />
-                                        <div className="absolute top-0 bottom-0 left-1/2 w-3 bg-indigo-400/30 -translate-x-1/2 transform rotate-72" />
-                                        <div className="absolute top-0 bottom-0 left-1/2 w-3 bg-indigo-400/30 -translate-x-1/2 transform -rotate-72" />
+                                    <div className="w-48 h-48 border-8 border-slate-500/50 rounded-full mx-auto relative animate-pulse shadow-2xl">
+                                        <div className="absolute inset-0 m-auto w-10 h-10 border-4 border-slate-500/50 rounded-full" />
+                                        <div className="absolute top-0 bottom-0 left-1/2 w-3 bg-slate-500/30 -translate-x-1/2 transform rotate-0" />
+                                        <div className="absolute top-0 bottom-0 left-1/2 w-3 bg-slate-500/30 -translate-x-1/2 transform rotate-72" />
+                                        <div className="absolute top-0 bottom-0 left-1/2 w-3 bg-slate-500/30 -translate-x-1/2 transform -rotate-72" />
                                     </div>
                                     <p className="mt-6 text-slate-600 font-medium bg-white/50 px-4 py-2 rounded-full inline-block backdrop-blur-sm border border-white/60">
                                         No Blueprint Image Available
@@ -165,7 +165,7 @@ export default function GradePage({ params: paramsPromise }: { params: Promise<{
                 </div>
 
                 {/* Right pane: Grading Rubric */}
-                <div className="w-full lg:w-[450px] bg-white flex flex-col overflow-y-auto z-20 shadow-[-10px_0_20px_rgba(0,0,0,0.05)]">
+                <div className="w-full lg:w-[450px] bg-white/60 flex flex-col overflow-y-auto z-20 shadow-[-10px_0_20px_rgba(0,0,0,0.05)]">
                     <div className="p-6">
                         {!saved ? (
                             <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} className="flex flex-col h-full">
@@ -179,13 +179,13 @@ export default function GradePage({ params: paramsPromise }: { params: Promise<{
                                     <div>
                                         <div className="flex justify-between items-center mb-2">
                                             <label className="text-sm font-semibold text-slate-800">1. Kesesuaian Dimensi (Maks 40)</label>
-                                            <span className="text-sm font-bold text-indigo-600">{dimensi}</span>
+                                            <span className="text-sm font-bold text-slate-900">{dimensi}</span>
                                         </div>
                                         <p className="text-xs text-slate-500 mb-3">Ketepatan ukuran, toleransi, dan spesifikasi Mass Properties.</p>
                                         <input
                                             type="range" min="0" max="40" value={dimensi}
                                             onChange={(e) => setDimensi(parseInt(e.target.value))}
-                                            className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600"
+                                            className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-slate-900"
                                         />
                                         <div className="flex justify-between text-xs text-slate-400 mt-1"><span>0</span><span>40</span></div>
                                     </div>
@@ -194,13 +194,13 @@ export default function GradePage({ params: paramsPromise }: { params: Promise<{
                                     <div>
                                         <div className="flex justify-between items-center mb-2">
                                             <label className="text-sm font-semibold text-slate-800">2. Feature Tree & Efisiensi (Maks 40)</label>
-                                            <span className="text-sm font-bold text-indigo-600">{features}</span>
+                                            <span className="text-sm font-bold text-slate-900">{features}</span>
                                         </div>
                                         <p className="text-xs text-slate-500 mb-3">Langkah pengerjaan logis, tidak banyak error/redundant extrude di Onshape.</p>
                                         <input
                                             type="range" min="0" max="40" value={features}
                                             onChange={(e) => setFeatures(parseInt(e.target.value))}
-                                            className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600"
+                                            className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-slate-900"
                                         />
                                         <div className="flex justify-between text-xs text-slate-400 mt-1"><span>0</span><span>40</span></div>
                                     </div>
@@ -209,13 +209,13 @@ export default function GradePage({ params: paramsPromise }: { params: Promise<{
                                     <div>
                                         <div className="flex justify-between items-center mb-2">
                                             <label className="text-sm font-semibold text-slate-800">3. Kerapian & Estetika (Maks 20)</label>
-                                            <span className="text-sm font-bold text-indigo-600">{kerapian}</span>
+                                            <span className="text-sm font-bold text-slate-900">{kerapian}</span>
                                         </div>
                                         <p className="text-xs text-slate-500 mb-3">Penamaan part, pemberian material, fillet, dan detail visual.</p>
                                         <input
                                             type="range" min="0" max="20" value={kerapian}
                                             onChange={(e) => setKerapian(parseInt(e.target.value))}
-                                            className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600"
+                                            className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-slate-900"
                                         />
                                         <div className="flex justify-between text-xs text-slate-400 mt-1"><span>0</span><span>20</span></div>
                                     </div>
@@ -227,7 +227,7 @@ export default function GradePage({ params: paramsPromise }: { params: Promise<{
                                             value={feedback}
                                             onChange={(e) => setFeedback(e.target.value)}
                                             placeholder="Masukkan catatan perbaikan untuk siswa..."
-                                            className="w-full border border-slate-200 rounded-lg p-3 text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 resize-none"
+                                            className="w-full border border-slate-200 rounded-lg p-3 text-sm focus:ring-2 focus:ring-slate-700 focus:border-slate-700 resize-none"
                                         />
                                     </div>
 
@@ -245,7 +245,7 @@ export default function GradePage({ params: paramsPromise }: { params: Promise<{
                                     <button
                                         type="submit"
                                         disabled={isSaving}
-                                        className="w-full bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-400 text-white font-medium py-3 px-4 rounded-lg shadow-sm transition-all flex items-center justify-center gap-2"
+                                        className="w-full bg-slate-900 hover:bg-slate-900 disabled:bg-slate-400 text-white font-medium py-3 px-4 rounded-lg shadow-sm transition-all flex items-center justify-center gap-2"
                                     >
                                         {isSaving ? (
                                             <>
@@ -272,7 +272,7 @@ export default function GradePage({ params: paramsPromise }: { params: Promise<{
                                 <p className="text-slate-500 mb-8 max-w-[250px]">
                                     Nilai akhir {totalScore} telah dikirim ke daftar nilai {submission.studentName}.
                                 </p>
-                                <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-slate-300 border-t-indigo-600"></div>
+                                <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-slate-300 border-t-slate-900"></div>
                             </motion.div>
                         )}
                     </div>

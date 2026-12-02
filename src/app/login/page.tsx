@@ -73,20 +73,20 @@ export default function LoginPage() {
     };
 
     return (
-        <div className="min-h-screen bg-slate-50 flex flex-col justify-center items-center p-4 relative overflow-hidden font-sans selection:bg-indigo-500/30">
+        <div className="min-h-screen glass-bg flex flex-col justify-center items-center p-4 relative overflow-hidden font-sans selection:bg-slate-700/30">
             {/* Background decorations */}
             <div className="absolute top-0 left-0 w-full h-full overflow-hidden z-0 pointer-events-none">
-                <div className="absolute top-[-10%] left-[-10%] w-[40rem] h-[40rem] bg-indigo-500/10 rounded-full blur-3xl opacity-70" />
-                <div className="absolute bottom-[-10%] right-[-10%] w-[35rem] h-[35rem] bg-blue-500/10 rounded-full blur-3xl opacity-70" />
+                <div className="absolute top-[-10%] left-[-10%] w-[40rem] h-[40rem] bg-slate-700/10 rounded-full blur-3xl opacity-70" />
+                <div className="absolute bottom-[-10%] right-[-10%] w-[35rem] h-[35rem] bg-slate-700/10 rounded-full blur-3xl opacity-70" />
             </div>
 
             <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5 }}
-                className="w-full max-w-md bg-white rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.06)] z-10 overflow-hidden border border-slate-200"
+                className="w-full max-w-md bg-white/60 backdrop-blur-xl rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.06)] z-10 overflow-hidden border border-white/70"
             >
-                <div className="bg-gradient-to-br from-indigo-600 to-blue-700 p-10 text-white text-center relative overflow-hidden">
+                <div className="bg-gradient-to-br from-slate-900 to-slate-900 p-10 text-white text-center relative overflow-hidden">
                     {/* Inner abstract decoration */}
                     <div className="absolute -top-10 -right-10 w-32 h-32 bg-white/10 rounded-full blur-2xl"></div>
                     <div className="absolute -bottom-10 -left-10 w-32 h-32 bg-black/10 rounded-full blur-2xl"></div>
@@ -96,7 +96,7 @@ export default function LoginPage() {
                             <Wrench className="w-8 h-8 text-white" />
                         </div>
                         <h1 className="text-4xl font-extrabold tracking-tighter font-outfit">GTO</h1>
-                        <p className="text-indigo-100 font-medium text-xs mt-2 tracking-widest uppercase">Gambar Teknik Otomotif</p>
+                        <p className="text-slate-200 font-medium text-xs mt-2 tracking-widest uppercase">Gambar Teknik Otomotif</p>
                     </div>
                 </div>
 
@@ -105,7 +105,7 @@ export default function LoginPage() {
                         <button
                             onClick={() => setRole("student")}
                             className={`flex-1 py-2.5 text-sm font-bold rounded-lg transition-all ${role === "student"
-                                ? "bg-white text-blue-600 shadow-sm ring-1 ring-black/5"
+                                ? "bg-white/60 text-slate-900 shadow-sm ring-1 ring-black/5"
                                 : "text-slate-500 hover:text-slate-800"
                                 }`}
                         >
@@ -114,7 +114,7 @@ export default function LoginPage() {
                         <button
                             onClick={() => setRole("teacher")}
                             className={`flex-1 py-2.5 text-sm font-bold rounded-lg transition-all ${role === "teacher"
-                                ? "bg-white text-indigo-600 shadow-sm ring-1 ring-black/5"
+                                ? "bg-white/60 text-slate-900 shadow-sm ring-1 ring-black/5"
                                 : "text-slate-500 hover:text-slate-800"
                                 }`}
                         >
@@ -140,38 +140,38 @@ export default function LoginPage() {
 
                     <form onSubmit={handleLogin} className="space-y-6">
                         <div className="group">
-                            <label className="block text-sm font-bold text-slate-700 mb-2 group-focus-within:text-indigo-600 transition-colors">
+                            <label className="block text-sm font-bold text-slate-700 mb-2 group-focus-within:text-slate-900 transition-colors">
                                 {role === "student" ? "NISN Siswa" : "NIP / Username"}
                             </label>
                             <div className="relative">
                                 <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
-                                    <User className="h-5 w-5 text-slate-400 group-focus-within:text-indigo-500 transition-colors" />
+                                    <User className="h-5 w-5 text-slate-400 group-focus-within:text-slate-700 transition-colors" />
                                 </div>
                                 <input
                                     type="text"
                                     required
                                     value={username}
                                     onChange={(e) => setUsername(e.target.value)}
-                                    className="block w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:bg-white focus:ring-4 focus:ring-indigo-500/10 focus:border-indigo-400 sm:text-sm font-medium transition-all text-slate-900 shadow-sm"
+                                    className="block w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:bg-white focus:ring-4 focus:ring-slate-700/10 focus:border-slate-500 sm:text-sm font-medium transition-all text-slate-900 shadow-sm"
                                     placeholder={role === "student" ? "Masukkan NISN Anda" : "Masukkan username Guru"}
                                 />
                             </div>
                         </div>
 
                         <div className="group">
-                            <label className="block text-sm font-bold text-slate-700 mb-2 group-focus-within:text-indigo-600 transition-colors">
+                            <label className="block text-sm font-bold text-slate-700 mb-2 group-focus-within:text-slate-900 transition-colors">
                                 Kata Sandi
                             </label>
                             <div className="relative">
                                 <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
-                                    <Lock className="h-5 w-5 text-slate-400 group-focus-within:text-indigo-500 transition-colors" />
+                                    <Lock className="h-5 w-5 text-slate-400 group-focus-within:text-slate-700 transition-colors" />
                                 </div>
                                 <input
                                     type="password"
                                     required
                                     value={password}
                                     onChange={(e) => setPassword(e.target.value)}
-                                    className="block w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:bg-white focus:ring-4 focus:ring-indigo-500/10 focus:border-indigo-400 sm:text-sm font-medium transition-all text-slate-900 shadow-sm"
+                                    className="block w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:bg-white focus:ring-4 focus:ring-slate-700/10 focus:border-slate-500 sm:text-sm font-medium transition-all text-slate-900 shadow-sm"
                                     placeholder="••••••••"
                                 />
                             </div>
@@ -182,9 +182,9 @@ export default function LoginPage() {
                             whileTap={{ scale: 0.98 }}
                             disabled={isLoading}
                             type="submit"
-                            className={`w-full flex justify-center items-center py-3.5 px-4 rounded-xl shadow-[0_0_15px_rgba(79,70,229,0.3)] hover:shadow-[0_0_20px_rgba(79,70,229,0.4)] text-sm font-bold text-white transition-all mt-4 border border-indigo-500 ${role === "student"
-                                ? "bg-blue-600 hover:bg-blue-500 shadow-[0_0_15px_rgba(37,99,235,0.3)] border-blue-500 hover:shadow-[0_0_20px_rgba(37,99,235,0.4)]"
-                                : "bg-indigo-600 hover:bg-indigo-500"
+                            className={`w-full flex justify-center items-center py-3.5 px-4 rounded-xl shadow-[0_0_15px_rgba(15,23,42,0.3)] hover:shadow-[0_0_20px_rgba(15,23,42,0.4)] text-sm font-bold text-white transition-all mt-4 border border-slate-700 ${role === "student"
+                                ? "bg-slate-900 hover:bg-slate-700 shadow-[0_0_15px_rgba(15,23,42,0.3)] border-slate-700 hover:shadow-[0_0_20px_rgba(15,23,42,0.4)]"
+                                : "bg-slate-900 hover:bg-slate-700"
                                 } ${isLoading ? "opacity-70 cursor-not-allowed scale-100" : ""}`}
                         >
                             {isLoading ? (

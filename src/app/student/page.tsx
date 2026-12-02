@@ -105,17 +105,17 @@ export default function StudentDashboard() {
     };
 
     return (
-        <div className="min-h-screen bg-slate-50 text-slate-800 font-sans selection:bg-blue-500/30">
+        <div className="min-h-screen glass-bg text-slate-800 font-sans selection:bg-slate-700/30">
             {/* Header */}
-            <header className="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+            <header className="bg-white/60 backdrop-blur-xl border-b border-white/70 sticky top-0 z-30 shadow-sm">
                 <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
                     <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-xl flex items-center justify-center shadow-lg shadow-blue-500/20">
+                        <div className="w-10 h-10 bg-gradient-to-br from-slate-700 to-slate-900 rounded-xl flex items-center justify-center shadow-lg shadow-slate-700/20">
                             <Wrench className="w-5 h-5 text-white" />
                         </div>
                         <div>
                             <span className="font-bold text-xl tracking-tighter text-slate-900 font-outfit">GTO</span>
-                            <span className="ml-2 bg-blue-50 text-blue-700 border border-blue-200/60 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">Portal Siswa</span>
+                            <span className="ml-2 bg-slate-100 text-slate-900 border border-slate-300/60 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">Portal Siswa</span>
                         </div>
                     </div>
                     <div className="flex items-center gap-5">
@@ -123,13 +123,13 @@ export default function StudentDashboard() {
                             <p className="text-sm font-bold text-slate-800">{userInfo?.name || "Memuat..."}</p>
                             <p className="text-xs text-slate-500 font-medium">Peserta Ujian • {userInfo?.class || "..."}</p>
                         </div>
-                        <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-blue-600 to-indigo-500 text-white flex items-center justify-center font-bold text-sm shadow-md ring-2 ring-white">
+                        <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-slate-900 to-slate-700 text-white flex items-center justify-center font-bold text-sm shadow-md ring-2 ring-white">
                             {userInfo?.name?.charAt(0) || "S"}
                         </div>
                         <div className="h-6 w-px bg-slate-200 mx-1"></div>
                         <button
                             onClick={handleRefresh}
-                            className={`p-2 text-slate-400 hover:text-blue-600 hover:bg-blue-50 rounded-xl transition-all ${isLoading ? 'animate-spin text-blue-500' : ''}`}
+                            className={`p-2 text-slate-400 hover:text-slate-900 hover:bg-slate-100 rounded-xl transition-all ${isLoading ? 'animate-spin text-slate-700' : ''}`}
                             title="Segarkan Penugasan"
                             disabled={isLoading}
                         >
@@ -158,7 +158,7 @@ export default function StudentDashboard() {
                 <div className="grid gap-6 md:grid-cols-2">
                     {isLoading ? (
                         <div className="col-span-full py-16 text-center text-slate-500 flex flex-col items-center">
-                            <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-blue-600 mb-4"></div>
+                            <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-slate-900 mb-4"></div>
                             <p className="font-medium text-sm">Menarik data penugasan dari server...</p>
                         </div>
                     ) : (
@@ -214,21 +214,21 @@ export default function StudentDashboard() {
                                         className="h-full"
                                     >
                                         <div
-                                            className={`bg-white rounded-2xl border ${isActive
-                                                ? "border-blue-200 shadow-[0_8px_30px_rgb(0,0,0,0.06)] hover:shadow-xl hover:border-blue-300"
+                                            className={`bg-white/60 backdrop-blur-xl rounded-2xl border ${isActive
+                                                ? "border-slate-300 shadow-[0_8px_30px_rgb(0,0,0,0.06)] hover:shadow-xl hover:border-slate-400"
                                                 : "border-slate-200 opacity-90 shadow-sm"
                                                 } transition-all duration-300 overflow-hidden flex flex-col h-full group relative`}
                                         >
                                             <div className="p-7 flex-grow">
                                                 <div className="flex justify-between items-start mb-5">
-                                                    <h2 className="text-xl font-bold text-slate-900 line-clamp-2 leading-tight font-outfit group-hover:text-blue-700 transition-colors pr-4">{exam.title}</h2>
+                                                    <h2 className="text-xl font-bold text-slate-900 line-clamp-2 leading-tight font-outfit group-hover:text-slate-900 transition-colors pr-4">{exam.title}</h2>
                                                     <div className="flex flex-col gap-1 items-end">
                                                         {submitted ? (
                                                             <span className="flex items-center text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200/60 px-2.5 py-1 rounded-md uppercase tracking-wider whitespace-nowrap shadow-sm">
                                                                 <CheckCircle2 className="w-3.5 h-3.5 mr-1" /> Sukses
                                                             </span>
                                                         ) : (
-                                                            <span className="flex items-center text-[10px] font-bold text-blue-700 bg-blue-50 border border-blue-200/60 px-2.5 py-1 rounded-md uppercase tracking-wider whitespace-nowrap shadow-sm">
+                                                            <span className="flex items-center text-[10px] font-bold text-slate-900 bg-slate-100 border border-slate-300/60 px-2.5 py-1 rounded-md uppercase tracking-wider whitespace-nowrap shadow-sm">
                                                                 {remaining !== null ? "Sedang Dikerjakan" : "Belum Dikerjakan"}
                                                             </span>
                                                         )}
@@ -245,7 +245,7 @@ export default function StudentDashboard() {
                                                 </p>
 
                                                 {remaining !== null ? (
-                                                    <div className={`flex items-center px-3 py-2 rounded-lg border col-span-2 justify-center font-bold ${remaining === 0 ? "text-red-700 bg-red-50 border-red-200" : remaining <= 600 ? "text-amber-700 bg-amber-50 border-amber-200" : "text-blue-700 bg-blue-50 border-blue-200"}`}>
+                                                    <div className={`flex items-center px-3 py-2 rounded-lg border col-span-2 justify-center font-bold ${remaining === 0 ? "text-red-700 bg-red-50 border-red-200" : remaining <= 600 ? "text-amber-700 bg-amber-50 border-amber-200" : "text-slate-900 bg-slate-100 border-slate-300"}`}>
                                                         <Clock className="w-4 h-4 mr-2" />
                                                         {remaining === 0 ? (
                                                             <span>Waktu Habis — segera kirim jawaban</span>
@@ -255,22 +255,22 @@ export default function StudentDashboard() {
                                                     </div>
                                                 ) : (
                                                     <div className="flex items-center text-slate-600 bg-slate-50 px-3 py-2 rounded-lg border border-slate-100 col-span-2 justify-center">
-                                                        <Clock className="w-4 h-4 mr-2 text-blue-500" />
+                                                        <Clock className="w-4 h-4 mr-2 text-slate-700" />
                                                         <span>Waktu Pengerjaan: {exam.duration}</span>
                                                     </div>
                                                 )}
                                             </div>
 
-                                            <div className={`p-5 flex-none ${isActive ? "bg-white border-t border-slate-100" : "bg-slate-50 border-t border-slate-200"}`}>
+                                            <div className={`p-5 flex-none ${isActive ? "bg-white/60 border-t border-slate-100" : "bg-slate-50 border-t border-slate-200"}`}>
                                                 {isActive ? (
                                                     <button
                                                         onClick={() => router.push(`/student/exam/${exam.id}`)}
-                                                        className="w-full flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-500 text-white py-3.5 px-4 rounded-xl font-bold transition-all shadow-[0_0_15px_rgba(37,99,235,0.3)] hover:shadow-[0_0_20px_rgba(37,99,235,0.4)] uppercase tracking-wide text-sm border border-blue-500"
+                                                        className="w-full flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-700 text-white py-3.5 px-4 rounded-xl font-bold transition-all shadow-[0_0_15px_rgba(15,23,42,0.3)] hover:shadow-[0_0_20px_rgba(15,23,42,0.4)] uppercase tracking-wide text-sm border border-slate-700"
                                                     >
                                                         {remaining !== null ? "Lanjutkan Misi Praktik" : "Mulai Misi Praktik"} <ChevronRight className="w-4 h-4" />
                                                     </button>
                                                 ) : (
-                                                    <div className="flex justify-between items-center w-full px-2 py-1.5 bg-white rounded-xl border border-slate-200 shadow-sm">
+                                                    <div className="flex justify-between items-center w-full px-2 py-1.5 bg-white/60 rounded-xl border border-slate-200 shadow-sm">
                                                         <span className="text-slate-500 font-bold justify-center px-4 py-2 uppercase tracking-wide text-[10px]">Predikat Nilai Terakhir</span>
                                                         <div className="px-5 py-2 border-l border-slate-200">
                                                             <span className={`text-xl font-bold tracking-tight font-outfit ${getExamScore(exam.id) === 'Pending' ? 'text-amber-500 text-lg' : 'text-slate-900'}`}>

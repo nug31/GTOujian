@@ -134,18 +134,18 @@ export default function ExamMonitorPage({ params: paramsPromise }: { params: Pro
 
     if (!exam) {
         return (
-            <div className="min-h-screen bg-slate-50 flex items-center justify-center">
-                <Loader2 className="w-8 h-8 animate-spin text-indigo-600" />
+            <div className="min-h-screen glass-bg flex items-center justify-center">
+                <Loader2 className="w-8 h-8 animate-spin text-slate-900" />
             </div>
         );
     }
 
     return (
-        <div className="min-h-screen bg-slate-50 flex flex-col items-center py-8">
+        <div className="min-h-screen glass-bg flex flex-col items-center py-8">
             <div className="w-full max-w-5xl px-4 sm:px-6">
 
                 {/* Header */}
-                <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 mb-6">
+                <div className="bg-white/60 backdrop-blur-xl rounded-2xl shadow-sm border border-white/70 p-6 mb-6">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                         <div className="flex items-center gap-4">
                             <button
@@ -175,13 +175,13 @@ export default function ExamMonitorPage({ params: paramsPromise }: { params: Pro
                         <div className="flex items-center gap-3">
                             <button
                                 onClick={() => initChannel()}
-                                className="p-2 text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition-all flex items-center gap-2 border border-transparent hover:border-indigo-100 group"
+                                className="p-2 text-slate-400 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition-all flex items-center gap-2 border border-transparent hover:border-slate-200 group"
                                 title="Segarkan Koneksi Realtime"
                             >
                                 <RotateCw className="w-4 h-4 group-active:animate-spin" />
                                 <span className="text-xs font-semibold">Refresh Koneksi</span>
                             </button>
-                            <div className="bg-indigo-50 text-indigo-700 px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 border border-indigo-100">
+                            <div className="bg-slate-100 text-slate-900 px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 border border-slate-200">
                                 <Users className="w-4 h-4" />
                                 {activeStudents.length} Siswa Aktif
                             </div>
@@ -205,13 +205,13 @@ export default function ExamMonitorPage({ params: paramsPromise }: { params: Pro
                         placeholder="Cari nama atau NISN siswa yang sedang aktif..."
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
-                        className="w-full bg-white border border-slate-200 rounded-xl py-3 pl-11 pr-4 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 shadow-sm"
+                        className="w-full bg-white/60 border border-slate-200 rounded-xl py-3 pl-11 pr-4 text-sm focus:outline-none focus:ring-2 focus:ring-slate-700 focus:border-slate-700 shadow-sm"
                     />
                 </div>
 
                 {/* Active Students Grid */}
                 {activeStudents.length === 0 ? (
-                    <div className="bg-white rounded-2xl border border-slate-200 p-12 text-center shadow-sm">
+                    <div className="bg-white/60 backdrop-blur-xl rounded-2xl border border-white/70 p-12 text-center shadow-sm">
                         <div className="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-4">
                             <Users className="w-8 h-8 text-slate-400" />
                         </div>
@@ -231,7 +231,7 @@ export default function ExamMonitorPage({ params: paramsPromise }: { params: Pro
                                     initial={{ opacity: 0, scale: 0.95 }}
                                     animate={{ opacity: 1, scale: 1 }}
                                     exit={{ opacity: 0, scale: 0.95 }}
-                                    className="bg-white border text-left border-slate-200 rounded-xl p-4 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group"
+                                    className="bg-white/60 border text-left border-slate-200 rounded-xl p-4 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group"
                                 >
                                     <div className="absolute top-0 right-0 p-3">
                                         <span className="flex h-2.5 w-2.5">
@@ -240,7 +240,7 @@ export default function ExamMonitorPage({ params: paramsPromise }: { params: Pro
                                         </span>
                                     </div>
                                     <div className="flex items-start gap-3 mb-3">
-                                        <div className="w-10 h-10 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold text-lg flex-shrink-0">
+                                        <div className="w-10 h-10 rounded-full bg-slate-200 text-slate-900 flex items-center justify-center font-bold text-lg flex-shrink-0">
                                             {student.name.charAt(0)}
                                         </div>
                                         <div>
@@ -280,7 +280,7 @@ export default function ExamMonitorPage({ params: paramsPromise }: { params: Pro
                             initial={{ scale: 0.95, y: 20 }}
                             animate={{ scale: 1, y: 0 }}
                             exit={{ scale: 0.95, y: 20 }}
-                            className="bg-white rounded-2xl shadow-xl max-w-md w-full overflow-hidden"
+                            className="bg-white/60 backdrop-blur-xl rounded-2xl shadow-xl max-w-md w-full overflow-hidden"
                         >
                             <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-red-50">
                                 <div className="flex items-center gap-2 text-red-700">
@@ -315,7 +315,7 @@ export default function ExamMonitorPage({ params: paramsPromise }: { params: Pro
                                         value={warningMessage}
                                         onChange={(e) => setWarningMessage(e.target.value)}
                                         placeholder="Pesan akan muncul tebal di layar siswa..."
-                                        className="w-full bg-white border border-slate-300 rounded-lg py-2.5 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500 resize-none shadow-sm"
+                                        className="w-full bg-white/60 border border-slate-300 rounded-lg py-2.5 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500 resize-none shadow-sm"
                                         autoFocus
                                     />
                                     <div className="flex gap-2 mt-2">

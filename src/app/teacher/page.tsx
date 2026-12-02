@@ -249,17 +249,17 @@ export default function TeacherDashboard() {
     const notSubmittedCount = totalStudentsInClass.filter(s => !submittedNis.has(s.nisn)).length;
 
     return (
-        <div className="min-h-screen bg-slate-50 text-slate-800 font-sans selection:bg-indigo-500/30">
+        <div className="min-h-screen glass-bg text-slate-800 font-sans selection:bg-slate-700/30">
             {/* Header */}
-            <header className="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+            <header className="bg-white/60 backdrop-blur-xl border-b border-white/70 sticky top-0 z-30 shadow-sm">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
                     <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 bg-gradient-to-br from-indigo-500 to-blue-600 rounded-xl flex items-center justify-center shadow-lg shadow-indigo-500/20">
+                        <div className="w-10 h-10 bg-gradient-to-br from-slate-700 to-slate-900 rounded-xl flex items-center justify-center shadow-lg shadow-slate-700/20">
                             <Wrench className="w-5 h-5 text-white" />
                         </div>
                         <div>
                             <span className="font-bold text-xl tracking-tighter text-slate-900 font-outfit text-primary-600">GTO</span>
-                            <span className="ml-2 bg-indigo-50 text-indigo-700 border border-indigo-200/60 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">Dashboard Guru</span>
+                            <span className="ml-2 bg-slate-100 text-slate-900 border border-slate-300/60 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">Dashboard Guru</span>
                         </div>
                     </div>
                     <div className="flex items-center gap-5">
@@ -267,13 +267,13 @@ export default function TeacherDashboard() {
                             <p className="text-sm font-bold text-slate-800">{teacherName}</p>
                             <p className="text-xs text-slate-500 font-medium">Administrator Penilaian</p>
                         </div>
-                        <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-indigo-600 to-blue-500 text-white flex items-center justify-center font-bold text-sm shadow-md ring-2 ring-white">
+                        <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-slate-900 to-slate-700 text-white flex items-center justify-center font-bold text-sm shadow-md ring-2 ring-white">
                             {teacherName.charAt(0)}
                         </div>
                         <div className="h-6 w-px bg-slate-200 mx-1"></div>
                         <button
                             onClick={handleRefresh}
-                            className={`p-2 text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-xl transition-all ${isLoading ? 'animate-spin text-indigo-500' : ''}`}
+                            className={`p-2 text-slate-400 hover:text-slate-900 hover:bg-slate-100 rounded-xl transition-all ${isLoading ? 'animate-spin text-slate-700' : ''}`}
                             title="Segarkan Data"
                             disabled={isLoading}
                         >
@@ -295,7 +295,7 @@ export default function TeacherDashboard() {
                 {/* Tabs Navigation */}
                 <div className="mb-8 border-b border-slate-200">
                     <nav className="-mb-px flex space-x-8 overflow-x-auto hidden-scrollbar">
-                        <Link href="/teacher" className="border-indigo-600 text-indigo-600 whitespace-nowrap pb-4 px-1 border-b-2 font-bold text-sm tracking-wide">Validasi & Penilaian</Link>
+                        <Link href="/teacher" className="border-slate-900 text-slate-900 whitespace-nowrap pb-4 px-1 border-b-2 font-bold text-sm tracking-wide">Validasi & Penilaian</Link>
                         <Link href="/teacher/exams" className="border-transparent text-slate-500 hover:text-slate-800 hover:border-slate-300 whitespace-nowrap pb-4 px-1 border-b-2 font-medium text-sm transition-colors">Bank Soal Ujian</Link>
                         <Link href="/teacher/students" className="border-transparent text-slate-500 hover:text-slate-800 hover:border-slate-300 whitespace-nowrap pb-4 px-1 border-b-2 font-medium text-sm transition-colors">Data Entitas Siswa</Link>
                     </nav>
@@ -313,7 +313,7 @@ export default function TeacherDashboard() {
                     <div className="flex flex-wrap gap-4">
                         <button
                             onClick={() => setFilter("pending")}
-                            className="bg-white px-5 py-4 rounded-2xl border border-slate-200 shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex items-center gap-4 hover:shadow-[0_8px_30px_rgb(0,0,0,0.08)] transition-all active:scale-95 text-left"
+                            className="bg-white/60 backdrop-blur-xl px-5 py-4 rounded-2xl border border-white/70 shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex items-center gap-4 hover:shadow-[0_8px_30px_rgb(0,0,0,0.08)] transition-all active:scale-95 text-left"
                         >
                             <div className="p-3 bg-amber-50 text-amber-500 rounded-xl border border-amber-100/50">
                                 <Clock className="w-6 h-6" />
@@ -325,7 +325,7 @@ export default function TeacherDashboard() {
                         </button>
                         <button
                             onClick={() => setFilter("graded")}
-                            className="bg-white px-5 py-4 rounded-2xl border border-slate-200 shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex items-center gap-4 hover:shadow-[0_8px_30px_rgb(0,0,0,0.08)] transition-all active:scale-95 text-left"
+                            className="bg-white/60 backdrop-blur-xl px-5 py-4 rounded-2xl border border-white/70 shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex items-center gap-4 hover:shadow-[0_8px_30px_rgb(0,0,0,0.08)] transition-all active:scale-95 text-left"
                         >
                             <div className="p-3 bg-green-50 text-green-500 rounded-xl border border-green-100/50">
                                 <CheckCircle2 className="w-6 h-6" />
@@ -337,7 +337,7 @@ export default function TeacherDashboard() {
                         </button>
                         <button
                             onClick={() => setFilter("missing")}
-                            className="bg-white px-5 py-4 rounded-2xl border border-slate-200 shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex items-center gap-4 hover:shadow-[0_8px_30px_rgb(0,0,0,0.08)] transition-all active:scale-95 text-left"
+                            className="bg-white/60 backdrop-blur-xl px-5 py-4 rounded-2xl border border-white/70 shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex items-center gap-4 hover:shadow-[0_8px_30px_rgb(0,0,0,0.08)] transition-all active:scale-95 text-left"
                         >
                             <div className="p-3 bg-rose-50 text-rose-500 rounded-xl border border-rose-100/50">
                                 <AlertCircle className="w-6 h-6" />
@@ -351,32 +351,32 @@ export default function TeacherDashboard() {
                 </div>
 
                 {/* Filters and Search */}
-                <div className="bg-white p-2 rounded-2xl border border-slate-200 shadow-[0_8px_30px_rgb(0,0,0,0.04)] mb-8 flex flex-col sm:flex-row gap-4 justify-between items-center relative z-10">
+                <div className="bg-white/60 backdrop-blur-xl p-2 rounded-2xl border border-white/70 shadow-[0_8px_30px_rgb(0,0,0,0.04)] mb-8 flex flex-col sm:flex-row gap-4 justify-between items-center relative z-10">
                     <div className="flex bg-slate-100 p-1.5 rounded-xl w-full sm:w-auto overflow-hidden">
                         <button
                             onClick={() => setFilter("all")}
-                            className={`flex-1 sm:px-6 py-2 text-sm font-bold rounded-lg transition-all ${filter === "all" ? "bg-white text-indigo-700 shadow-sm ring-1 ring-slate-200/50" : "text-slate-500 hover:text-slate-800"
+                            className={`flex-1 sm:px-6 py-2 text-sm font-bold rounded-lg transition-all ${filter === "all" ? "bg-white/60 text-slate-900 shadow-sm ring-1 ring-slate-200/50" : "text-slate-500 hover:text-slate-800"
                                 }`}
                         >
                             Semua Tinjauan
                         </button>
                         <button
                             onClick={() => setFilter("pending")}
-                            className={`flex-1 sm:px-6 py-2 text-sm font-bold rounded-lg transition-all ${filter === "pending" ? "bg-white text-amber-600 shadow-sm ring-1 ring-slate-200/50" : "text-slate-500 hover:text-slate-800"
+                            className={`flex-1 sm:px-6 py-2 text-sm font-bold rounded-lg transition-all ${filter === "pending" ? "bg-white/60 text-amber-600 shadow-sm ring-1 ring-slate-200/50" : "text-slate-500 hover:text-slate-800"
                                 }`}
                         >
                             Menunggu Penilaian
                         </button>
                         <button
                             onClick={() => setFilter("graded")}
-                            className={`flex-1 sm:px-6 py-2 text-sm font-bold rounded-lg transition-all ${filter === "graded" ? "bg-white text-green-600 shadow-sm ring-1 ring-slate-200/50" : "text-slate-500 hover:text-slate-800"
+                            className={`flex-1 sm:px-6 py-2 text-sm font-bold rounded-lg transition-all ${filter === "graded" ? "bg-white/60 text-green-600 shadow-sm ring-1 ring-slate-200/50" : "text-slate-500 hover:text-slate-800"
                                 }`}
                         >
                             Selesai Dinilai
                         </button>
                         <button
                             onClick={() => setFilter("missing")}
-                            className={`flex-1 sm:px-6 py-2 text-sm font-bold rounded-lg transition-all ${filter === "missing" ? "bg-white text-rose-600 shadow-sm ring-1 ring-slate-200/50" : "text-slate-500 hover:text-slate-800"
+                            className={`flex-1 sm:px-6 py-2 text-sm font-bold rounded-lg transition-all ${filter === "missing" ? "bg-white/60 text-rose-600 shadow-sm ring-1 ring-slate-200/50" : "text-slate-500 hover:text-slate-800"
                                 }`}
                         >
                             Belum Mengumpulkan
@@ -387,7 +387,7 @@ export default function TeacherDashboard() {
                         <select
                             value={classFilter}
                             onChange={(e) => setClassFilter(e.target.value)}
-                            className="w-full sm:w-32 px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-bold text-slate-700 outline-none focus:ring-2 focus:ring-indigo-500/20 transition-all"
+                            className="w-full sm:w-32 px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-bold text-slate-700 outline-none focus:ring-2 focus:ring-slate-700/20 transition-all"
                         >
                             <option value="all">Semua Kelas</option>
                             {availableClasses.map(c => (
@@ -397,7 +397,7 @@ export default function TeacherDashboard() {
                         <select
                             value={examFilter}
                             onChange={(e) => setExamFilter(e.target.value)}
-                            className="w-full sm:w-48 px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-bold text-slate-700 outline-none focus:ring-2 focus:ring-indigo-500/20 transition-all truncate"
+                            className="w-full sm:w-48 px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-bold text-slate-700 outline-none focus:ring-2 focus:ring-slate-700/20 transition-all truncate"
                         >
                             <option value="all">Semua Paket Soal</option>
                             {exams.map(e => (
@@ -406,14 +406,14 @@ export default function TeacherDashboard() {
                         </select>
                         <div className="relative flex-1 sm:w-64 group hidden sm:block">
                             <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                                <Search className="h-4 w-4 text-slate-400 group-focus-within:text-indigo-500 transition-colors" />
+                                <Search className="h-4 w-4 text-slate-400 group-focus-within:text-slate-700 transition-colors" />
                             </div>
                             <input
                                 type="text"
                                 placeholder="Cari nama atau NIS siswa..."
                                 value={searchQuery}
                                 onChange={(e) => setSearchQuery(e.target.value)}
-                                className="block w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 group-focus-within:bg-white rounded-xl focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 sm:text-sm text-slate-800 placeholder-slate-400 transition-all outline-none shadow-inner group-focus-within:shadow-none"
+                                className="block w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 group-focus-within:bg-white rounded-xl focus:ring-2 focus:ring-slate-700/20 focus:border-slate-700 sm:text-sm text-slate-800 placeholder-slate-400 transition-all outline-none shadow-inner group-focus-within:shadow-none"
                             />
                         </div>
                         <button
@@ -427,7 +427,7 @@ export default function TeacherDashboard() {
                 </div >
 
                 {/* Submissions List */}
-                < div className="bg-white rounded-2xl border border-slate-200 shadow-[0_8px_30px_rgb(0,0,0,0.04)] overflow-x-auto" >
+                < div className="bg-white/60 backdrop-blur-xl rounded-2xl border border-white/70 shadow-[0_8px_30px_rgb(0,0,0,0.04)] overflow-x-auto" >
                     <table className="min-w-full divide-y divide-slate-200/80">
                         <thead className="bg-slate-50/80">
                             <tr>
@@ -438,7 +438,7 @@ export default function TeacherDashboard() {
                                         title="Pilih Semua"
                                     >
                                         {selectedIds.length === filteredSubmissions.length && filteredSubmissions.length > 0 ? (
-                                            <CheckSquare className="w-5 h-5 text-indigo-600" />
+                                            <CheckSquare className="w-5 h-5 text-slate-900" />
                                         ) : (
                                             <Square className="w-5 h-5 text-slate-400" />
                                         )}
@@ -461,11 +461,11 @@ export default function TeacherDashboard() {
                                 </th>
                             </tr>
                         </thead>
-                        <tbody className="bg-white divide-y divide-slate-200">
+                        <tbody className="bg-white/60 divide-y divide-slate-200">
                             {isLoading ? (
                                 <tr>
                                     <td colSpan={5} className="px-6 py-12 text-center text-slate-500">
-                                        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-indigo-600 mx-auto mb-4"></div>
+                                        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-slate-900 mx-auto mb-4"></div>
                                         <p>Memuat data pengumpulan...</p>
                                     </td>
                                 </tr>
@@ -476,15 +476,15 @@ export default function TeacherDashboard() {
                                         animate={{ opacity: 1, y: 0 }}
                                         transition={{ delay: index * 0.05 }}
                                         key={sub.id}
-                                        className={`hover:bg-slate-50 transition-colors group ${selectedIds.includes(sub.id) ? 'bg-indigo-50/30' : ''}`}
+                                        className={`hover:bg-slate-50 transition-colors group ${selectedIds.includes(sub.id) ? 'bg-slate-100/30' : ''}`}
                                     >
                                         <td className="px-6 py-5 whitespace-nowrap">
                                             <button
                                                 onClick={() => toggleSelect(sub.id)}
-                                                className="p-1 rounded hover:bg-indigo-100 transition-colors"
+                                                className="p-1 rounded hover:bg-slate-200 transition-colors"
                                             >
                                                 {selectedIds.includes(sub.id) ? (
-                                                    <CheckSquare className="w-5 h-5 text-indigo-600" />
+                                                    <CheckSquare className="w-5 h-5 text-slate-900" />
                                                 ) : (
                                                     <Square className="w-5 h-5 text-slate-300" />
                                                 )}
@@ -500,7 +500,7 @@ export default function TeacherDashboard() {
                                                     <div className="text-xs text-slate-500 mt-0.5 font-mono flex items-center gap-2">
                                                         {sub.nis}
                                                         {sub.studentClass && (
-                                                            <span className="bg-indigo-50 text-indigo-600 px-1.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider border border-indigo-100">
+                                                            <span className="bg-slate-100 text-slate-900 px-1.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider border border-slate-200">
                                                                 {sub.studentClass}
                                                             </span>
                                                         )}
@@ -510,7 +510,7 @@ export default function TeacherDashboard() {
                                         </td>
                                         <td className="px-6 py-5 whitespace-nowrap">
                                             <div className="text-sm font-semibold text-slate-800 flex items-center bg-slate-50 w-fit px-3 py-1.5 rounded-lg border border-slate-200/60">
-                                                <FileText className="w-4 h-4 mr-2 text-indigo-500" />
+                                                <FileText className="w-4 h-4 mr-2 text-slate-700" />
                                                 {sub.examTitle}
                                             </div>
                                         </td>
@@ -542,7 +542,7 @@ export default function TeacherDashboard() {
                                                 {sub.status === "graded" && (
                                                     <button
                                                         onClick={() => router.push(`/teacher/grade/${sub.id}`)}
-                                                        className="p-2 text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition-all border border-transparent hover:border-indigo-100"
+                                                        className="p-2 text-slate-400 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition-all border border-transparent hover:border-slate-200"
                                                         title="Revisi Nilai"
                                                     >
                                                         <Edit className="w-5 h-5" />
@@ -563,7 +563,7 @@ export default function TeacherDashboard() {
                                                     onClick={() => router.push(`/teacher/grade/${sub.id}`)}
                                                     className={`inline-flex items-center px-4 py-2 border border-transparent text-xs font-bold rounded-xl shadow-[0_0_15px_rgba(0,0,0,0.05)] text-white ${sub.status === "graded" ? "bg-slate-800 hover:bg-slate-700" :
                                                         sub.status === "missing" ? "bg-rose-600 hover:bg-rose-500" :
-                                                            "bg-indigo-600 hover:bg-indigo-500 hover:shadow-[0_0_20px_rgba(79,70,229,0.3)]"
+                                                            "bg-slate-900 hover:bg-slate-700 hover:shadow-[0_0_20px_rgba(15,23,42,0.3)]"
                                                         } transition-all uppercase tracking-wide`}
                                                 >
                                                     {sub.status === "graded" ? "Lihat Detail" : sub.status === "missing" ? "Tagih Tugas" : "Beri Nilai"}
@@ -598,7 +598,7 @@ export default function TeacherDashboard() {
                 >
                     <div className="bg-slate-900 text-white rounded-2xl shadow-2xl border border-slate-700/50 p-4 flex items-center justify-between backdrop-blur-md">
                         <div className="flex items-center gap-4 ml-2">
-                            <div className="bg-indigo-600 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm">
+                            <div className="bg-slate-900 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm">
                                 {selectedIds.length}
                             </div>
                             <div>
@@ -615,7 +615,7 @@ export default function TeacherDashboard() {
                             </button>
                             <button
                                 onClick={() => setIsBulkModalOpen(true)}
-                                className="bg-indigo-600 hover:bg-indigo-500 text-white px-6 py-2.5 rounded-xl font-bold text-sm shadow-lg shadow-indigo-600/30 transition-all flex items-center gap-2 active:scale-95"
+                                className="bg-slate-900 hover:bg-slate-700 text-white px-6 py-2.5 rounded-xl font-bold text-sm shadow-lg shadow-slate-900/30 transition-all flex items-center gap-2 active:scale-95"
                             >
                                 <CheckSquare className="w-4 h-4" />
                                 Nilai Masal ({selectedIds.length})
@@ -637,7 +637,7 @@ export default function TeacherDashboard() {
                     <motion.div
                         initial={{ scale: 0.9, opacity: 0, y: 20 }}
                         animate={{ scale: 1, opacity: 1, y: 0 }}
-                        className="relative bg-white rounded-3xl shadow-2xl w-full max-w-lg overflow-hidden border border-slate-200"
+                        className="relative bg-white/60 backdrop-blur-xl rounded-3xl shadow-2xl w-full max-w-lg overflow-hidden border border-white/70"
                     >
                         {/* Modal Header */}
                         <div className="bg-slate-50 px-8 py-6 border-b border-slate-100 flex items-center justify-between">
@@ -647,7 +647,7 @@ export default function TeacherDashboard() {
                             </div>
                             <button
                                 onClick={() => setIsBulkModalOpen(false)}
-                                className="p-2 bg-white border border-slate-200 rounded-xl text-slate-400 hover:text-slate-600 transition-all shadow-sm"
+                                className="p-2 bg-white/60 border border-slate-200 rounded-xl text-slate-400 hover:text-slate-600 transition-all shadow-sm"
                             >
                                 <X className="w-5 h-5" />
                             </button>
@@ -659,12 +659,12 @@ export default function TeacherDashboard() {
                             <div>
                                 <div className="flex justify-between items-center mb-3">
                                     <label className="text-sm font-bold text-slate-700">1. Kesesuaian Dimensi (Maks 40)</label>
-                                    <span className="bg-indigo-50 text-indigo-700 px-2 py-1 rounded-lg text-xs font-black">{bulkDimensi}</span>
+                                    <span className="bg-slate-100 text-slate-900 px-2 py-1 rounded-lg text-xs font-black">{bulkDimensi}</span>
                                 </div>
                                 <input
                                     type="range" min="0" max="40" value={bulkDimensi}
                                     onChange={(e) => setBulkDimensi(parseInt(e.target.value))}
-                                    className="w-full h-2 bg-slate-100 rounded-lg appearance-none cursor-pointer accent-indigo-600"
+                                    className="w-full h-2 bg-slate-100 rounded-lg appearance-none cursor-pointer accent-slate-900"
                                 />
                                 <div className="flex justify-between text-[10px] uppercase tracking-tighter font-bold text-slate-400 mt-2"><span>Minimal</span><span>Maksimal</span></div>
                             </div>
@@ -673,12 +673,12 @@ export default function TeacherDashboard() {
                             <div>
                                 <div className="flex justify-between items-center mb-3">
                                     <label className="text-sm font-bold text-slate-700">2. Feature Tree & Efisiensi (Maks 40)</label>
-                                    <span className="bg-indigo-50 text-indigo-700 px-2 py-1 rounded-lg text-xs font-black">{bulkFeatures}</span>
+                                    <span className="bg-slate-100 text-slate-900 px-2 py-1 rounded-lg text-xs font-black">{bulkFeatures}</span>
                                 </div>
                                 <input
                                     type="range" min="0" max="40" value={bulkFeatures}
                                     onChange={(e) => setBulkFeatures(parseInt(e.target.value))}
-                                    className="w-full h-2 bg-slate-100 rounded-lg appearance-none cursor-pointer accent-indigo-600"
+                                    className="w-full h-2 bg-slate-100 rounded-lg appearance-none cursor-pointer accent-slate-900"
                                 />
                                 <div className="flex justify-between text-[10px] uppercase tracking-tighter font-bold text-slate-400 mt-2"><span>Minimal</span><span>Maksimal</span></div>
                             </div>
@@ -687,12 +687,12 @@ export default function TeacherDashboard() {
                             <div>
                                 <div className="flex justify-between items-center mb-3">
                                     <label className="text-sm font-bold text-slate-700">3. Kerapian & Estetika (Maks 20)</label>
-                                    <span className="bg-indigo-50 text-indigo-700 px-2 py-1 rounded-lg text-xs font-black">{bulkKerapian}</span>
+                                    <span className="bg-slate-100 text-slate-900 px-2 py-1 rounded-lg text-xs font-black">{bulkKerapian}</span>
                                 </div>
                                 <input
                                     type="range" min="0" max="20" value={bulkKerapian}
                                     onChange={(e) => setBulkKerapian(parseInt(e.target.value))}
-                                    className="w-full h-2 bg-slate-100 rounded-lg appearance-none cursor-pointer accent-indigo-600"
+                                    className="w-full h-2 bg-slate-100 rounded-lg appearance-none cursor-pointer accent-slate-900"
                                 />
                                 <div className="flex justify-between text-[10px] uppercase tracking-tighter font-bold text-slate-400 mt-2"><span>Minimal</span><span>Maksimal</span></div>
                             </div>
@@ -703,13 +703,13 @@ export default function TeacherDashboard() {
                                     rows={3}
                                     value={bulkFeedback}
                                     onChange={(e) => setBulkFeedback(e.target.value)}
-                                    className="w-full border border-slate-200 rounded-2xl p-4 text-sm focus:ring-4 focus:ring-indigo-500/10 focus:border-indigo-500 outline-none transition-all resize-none shadow-inner"
+                                    className="w-full border border-slate-200 rounded-2xl p-4 text-sm focus:ring-4 focus:ring-slate-700/10 focus:border-slate-700 outline-none transition-all resize-none shadow-inner"
                                     placeholder="Contoh: Sangat bagus, pertahankan..."
                                 />
                             </div>
 
                             {/* Total Display */}
-                            <div className="bg-indigo-600 rounded-2xl p-6 text-white flex items-center justify-between shadow-xl shadow-indigo-600/20">
+                            <div className="bg-slate-900 rounded-2xl p-6 text-white flex items-center justify-between shadow-xl shadow-slate-900/20">
                                 <div>
                                     <p className="text-[10px] font-black uppercase tracking-widest opacity-70">Akumulasi Skor Masal</p>
                                     <p className="text-sm font-medium">Nilai akan diberikan ke {selectedIds.length} siswa</p>
@@ -723,7 +723,7 @@ export default function TeacherDashboard() {
                             <button
                                 onClick={handleBulkGrade}
                                 disabled={isBulkSaving}
-                                className="w-full bg-indigo-600 hover:bg-slate-900 disabled:bg-slate-300 text-white font-bold py-4 rounded-2xl shadow-xl shadow-indigo-600/20 active:scale-95 transition-all flex items-center justify-center gap-3 text-lg"
+                                className="w-full bg-slate-900 hover:bg-slate-900 disabled:bg-slate-300 text-white font-bold py-4 rounded-2xl shadow-xl shadow-slate-900/20 active:scale-95 transition-all flex items-center justify-center gap-3 text-lg"
                             >
                                 {isBulkSaving ? (
                                     <>

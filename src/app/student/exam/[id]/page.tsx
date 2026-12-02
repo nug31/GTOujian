@@ -313,10 +313,10 @@ export default function ExamPage({ params: paramsPromise }: { params: Promise<{ 
 
     if (exam.status !== "Aktif" && !examStarted && !submitted) {
         return (
-            <div className="min-h-screen flex flex-col items-center justify-center gap-4 p-10 text-center bg-slate-50">
+            <div className="min-h-screen flex flex-col items-center justify-center gap-4 p-10 text-center glass-bg">
                 <p className="text-lg font-bold text-slate-800">Soal ini sedang tidak aktif.</p>
                 <p className="text-sm text-slate-500">Silakan hubungi guru Anda.</p>
-                <button onClick={() => router.push("/student")} className="px-5 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-bold">Kembali ke Dashboard</button>
+                <button onClick={() => router.push("/student")} className="px-5 py-2.5 rounded-xl bg-white/15 text-white text-sm font-bold">Kembali ke Dashboard</button>
             </div>
         );
     }
@@ -325,8 +325,8 @@ export default function ExamPage({ params: paramsPromise }: { params: Promise<{ 
         <div className="min-h-screen bg-slate-950 flex flex-col lg:h-screen lg:max-h-screen lg:overflow-hidden relative text-slate-200">
             {/* Dark background decorations */}
             <div className="absolute top-0 left-0 w-full h-full overflow-hidden z-0 pointer-events-none">
-                <div className="absolute top-[-10%] left-[-10%] w-96 h-96 bg-indigo-600/10 rounded-full blur-3xl animate-pulse-slow" />
-                <div className="absolute bottom-[-10%] right-[-10%] w-[30rem] h-[30rem] bg-blue-600/5 rounded-full blur-3xl" />
+                <div className="absolute top-[-10%] left-[-10%] w-96 h-96 bg-white/5 rounded-full blur-3xl animate-pulse-slow" />
+                <div className="absolute bottom-[-10%] right-[-10%] w-[30rem] h-[30rem] bg-white/5 rounded-full blur-3xl" />
             </div>
 
 
@@ -415,12 +415,12 @@ export default function ExamPage({ params: paramsPromise }: { params: Promise<{ 
 
                             {/* Exam info badge */}
                             <div className="px-6 pt-5">
-                                <div className="glass-dark border border-indigo-500/30 rounded-xl px-4 py-3 flex items-start gap-3 relative overflow-hidden">
-                                    <div className="absolute left-0 top-0 bottom-0 w-1 bg-indigo-500"></div>
-                                    <BookOpen className="w-4 h-4 text-indigo-400 mt-0.5 flex-shrink-0" />
+                                <div className="glass-dark border border-white/30 rounded-xl px-4 py-3 flex items-start gap-3 relative overflow-hidden">
+                                    <div className="absolute left-0 top-0 bottom-0 w-1 bg-white/15"></div>
+                                    <BookOpen className="w-4 h-4 text-slate-300 mt-0.5 flex-shrink-0" />
                                     <div>
                                         <p className="font-semibold text-white text-sm tracking-wide">{exam.title}</p>
-                                        <p className="text-indigo-200/70 text-xs mt-1">Durasi Ujian: <span className="text-indigo-300 font-medium">{exam.duration}</span></p>
+                                        <p className="text-slate-200/70 text-xs mt-1">Durasi Ujian: <span className="text-slate-200 font-medium">{exam.duration}</span></p>
                                     </div>
                                 </div>
                             </div>
@@ -462,7 +462,7 @@ export default function ExamPage({ params: paramsPromise }: { params: Promise<{ 
                                         type="checkbox"
                                         checked={agreedToRules}
                                         onChange={(e) => setAgreedToRules(e.target.checked)}
-                                        className="w-4 h-4 accent-indigo-500 cursor-pointer mt-0.5"
+                                        className="w-4 h-4 accent-slate-300 cursor-pointer mt-0.5"
                                     />
                                     <span className="text-sm text-slate-400 group-hover:text-slate-300 transition-colors">
                                         Saya bersumpah mematuhi seluruh kode etik ujian ini dan menerima konsekuensinya apabila terbukti melanggar.
@@ -472,7 +472,7 @@ export default function ExamPage({ params: paramsPromise }: { params: Promise<{ 
                                 <button
                                     onClick={handleStartExam}
                                     disabled={!agreedToRules}
-                                    className="w-full bg-indigo-600 hover:bg-indigo-500 disabled:bg-slate-800 disabled:text-slate-600 disabled:border-slate-700 disabled:cursor-not-allowed border border-indigo-500 text-white font-bold tracking-wide py-3.5 px-4 rounded-xl shadow-[0_0_20px_rgba(79,70,229,0.3)] hover:shadow-[0_0_25px_rgba(79,70,229,0.5)] transition-all uppercase text-sm font-outfit"
+                                    className="w-full bg-white/15 hover:bg-white/25 disabled:bg-slate-800 disabled:text-slate-600 disabled:border-slate-700 disabled:cursor-not-allowed border border-white/30 text-white font-bold tracking-wide py-3.5 px-4 rounded-xl shadow-[0_0_20px_rgba(255,255,255,0.3)] hover:shadow-[0_0_25px_rgba(255,255,255,0.5)] transition-all uppercase text-sm font-outfit"
                                 >
                                     Mulai Mengerjakan
                                 </button>
@@ -487,9 +487,9 @@ export default function ExamPage({ params: paramsPromise }: { params: Promise<{ 
                 <div className="px-4 sm:px-6 h-16 flex items-center justify-between">
                     <div className="flex items-center gap-3">
                         <div className="w-9 h-9 bg-slate-800 rounded-lg flex items-center justify-center border border-slate-700 shadow-inner">
-                            <Wrench className="w-5 h-5 text-blue-400" />
+                            <Wrench className="w-5 h-5 text-slate-300" />
                         </div>
-                        <span className="font-extrabold text-2xl tracking-tighter font-outfit bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-indigo-400">
+                        <span className="font-extrabold text-2xl tracking-tighter font-outfit bg-clip-text text-transparent bg-gradient-to-r from-slate-300 to-slate-300">
                             GTO
                         </span>
                         <div className="h-5 w-px bg-slate-700" />
@@ -519,8 +519,8 @@ export default function ExamPage({ params: paramsPromise }: { params: Promise<{ 
                         {/* Blueprint Container */}
                         <div className="relative w-full h-full glass-dark rounded-2xl p-3 flex flex-col shadow-[0_8px_32px_rgba(0,0,0,0.3)]">
                             <div className="flex items-center justify-between px-2 pb-3 pt-1 border-b border-slate-700/50 mb-3">
-                                <span className="text-xs font-bold text-indigo-400 tracking-widest uppercase flex items-center gap-2">
-                                    <div className="w-2 h-2 rounded-full bg-indigo-500 animate-pulse"></div>
+                                <span className="text-xs font-bold text-slate-300 tracking-widest uppercase flex items-center gap-2">
+                                    <div className="w-2 h-2 rounded-full bg-white/15 animate-pulse"></div>
                                     Live Blueprint Viewer
                                 </span>
                                 <span className="text-xs text-slate-500 font-mono">Render: {exam.imageUrl ? 'Active' : 'N/A'}</span>
@@ -571,14 +571,14 @@ export default function ExamPage({ params: paramsPromise }: { params: Promise<{ 
                                             exam.questions.map((q: any, idx: number) => (
                                                 <div key={idx} className="bg-slate-900/40 border border-slate-800 rounded-xl p-5 shadow-sm">
                                                     <p className="text-slate-200 text-sm font-bold mb-3 flex items-start gap-2">
-                                                        <span className="text-indigo-400 font-mono">Q{idx + 1}.</span>
+                                                        <span className="text-slate-300 font-mono">Q{idx + 1}.</span>
                                                         {q.text}
                                                     </p>
                                                     <textarea
                                                         value={answers[idx] || ""}
                                                         onChange={(e) => setAnswers(prev => ({...prev, [idx]: e.target.value}))}
                                                         placeholder="Tulis jawaban Anda di sini..."
-                                                        className="w-full bg-slate-950/50 border border-slate-700 rounded-lg p-3 text-sm text-white focus:border-indigo-500 outline-none transition-all resize-none min-h-[100px]"
+                                                        className="w-full bg-slate-950/50 border border-slate-700 rounded-lg p-3 text-sm text-white focus:border-white/40 outline-none transition-all resize-none min-h-[100px]"
                                                     />
                                                 </div>
                                             ))
@@ -590,11 +590,11 @@ export default function ExamPage({ params: paramsPromise }: { params: Promise<{ 
                                         )}
                                     </div>
                                 ) : (
-                                    <div className="bg-blue-900/20 border border-blue-500/20 rounded-xl p-5 mb-8 backdrop-blur-md">
-                                        <h3 className="flex items-center text-sm font-semibold text-blue-300 mb-3 tracking-wide">
+                                    <div className="bg-white/10 border border-white/20 rounded-xl p-5 mb-8 backdrop-blur-md">
+                                        <h3 className="flex items-center text-sm font-semibold text-slate-200 mb-3 tracking-wide">
                                             <Info className="w-4 h-4 mr-2" /> Instruksi Pengiriman
                                         </h3>
-                                        <ol className="list-decimal list-inside text-sm text-blue-100/80 space-y-2.5 ml-1 marker:text-blue-500">
+                                        <ol className="list-decimal list-inside text-sm text-slate-100/80 space-y-2.5 ml-1 marker:text-slate-300">
                                             <li>Buka platform <strong>Onshape</strong> di lingkungan kerja baru.</li>
                                             <li>Lakukan perakitan 3D berdasarkan blueprint teknis.</li>
                                             <li>Tekan <strong>Share</strong> / Bagikan pada menu atas.</li>
@@ -606,7 +606,7 @@ export default function ExamPage({ params: paramsPromise }: { params: Promise<{ 
                                                 href={isAndroid ? "intent://cad.onshape.com#Intent;scheme=https;package=com.onshape.app;end" : "https://cad.onshape.com"}
                                                 target="_blank"
                                                 rel="noopener noreferrer"
-                                                className="text-xs bg-blue-600/20 text-blue-300 border border-blue-500/30 px-4 py-2 rounded-lg font-medium hover:bg-blue-600/40 hover:text-white transition-all flex items-center shadow-[0_0_10px_rgba(59,130,246,0.1)]"
+                                                className="text-xs bg-white/10 text-slate-200 border border-white/30 px-4 py-2 rounded-lg font-medium hover:bg-white/20 hover:text-white transition-all flex items-center shadow-[0_0_10px_rgba(255,255,255,0.1)]"
                                             >
                                                 {isAndroid ? "Jalankan Aplikasi Onshape" : "Akses Ruang Onshape"} <ExternalLink className="ml-2 w-3.5 h-3.5" />
                                             </a>
@@ -622,14 +622,14 @@ export default function ExamPage({ params: paramsPromise }: { params: Promise<{ 
                                             </label>
                                             <div className="relative group">
                                                 <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                                                    <LinkIcon className="h-5 w-5 text-slate-500 group-focus-within:text-blue-400 transition-colors" />
+                                                    <LinkIcon className="h-5 w-5 text-slate-500 group-focus-within:text-slate-300 transition-colors" />
                                                 </div>
                                                 <input
                                                     type="url"
                                                     required
                                                     value={onshapeLink}
                                                     onChange={(e) => setOnshapeLink(e.target.value)}
-                                                    className="block w-full pl-10 pr-3 py-3.5 bg-slate-900/50 border border-slate-700 rounded-xl focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500 text-sm transition-all text-white placeholder-slate-600 outline-none"
+                                                    className="block w-full pl-10 pr-3 py-3.5 bg-slate-900/50 border border-slate-700 rounded-xl focus:ring-2 focus:ring-white/30 focus:border-white/40 text-sm transition-all text-white placeholder-slate-600 outline-none"
                                                     placeholder="https://cad.onshape.com/documents/..."
                                                 />
                                             </div>
@@ -668,7 +668,7 @@ export default function ExamPage({ params: paramsPromise }: { params: Promise<{ 
                                                 ? 'bg-slate-800 text-slate-500 cursor-not-allowed border border-slate-700'
                                                 : timeLeft <= 0
                                                     ? 'bg-red-600 hover:bg-red-500 shadow-red-900/50 text-white'
-                                                    : 'bg-blue-600 hover:bg-blue-500 text-white hover:shadow-[0_0_20px_rgba(37,99,235,0.4)] border border-blue-500'
+                                                    : 'bg-white/15 hover:bg-white/25 text-white hover:shadow-[0_0_20px_rgba(255,255,255,0.4)] border border-white/30'
                                                 }`}
                                         >
                                             {isSubmitting ? (
@@ -701,9 +701,9 @@ export default function ExamPage({ params: paramsPromise }: { params: Promise<{ 
                                     Data ujian berhasil dienkripsi dan dikirim ke server inti. Memutus sambungan...
                                 </p>
                                 <div className="flex gap-2">
-                                    <div className="w-2 h-2 rounded-full bg-blue-500 animate-bounce" style={{ animationDelay: '0ms' }} />
-                                    <div className="w-2 h-2 rounded-full bg-blue-500 animate-bounce" style={{ animationDelay: '150ms' }} />
-                                    <div className="w-2 h-2 rounded-full bg-blue-500 animate-bounce" style={{ animationDelay: '300ms' }} />
+                                    <div className="w-2 h-2 rounded-full bg-white/15 animate-bounce" style={{ animationDelay: '0ms' }} />
+                                    <div className="w-2 h-2 rounded-full bg-white/15 animate-bounce" style={{ animationDelay: '150ms' }} />
+                                    <div className="w-2 h-2 rounded-full bg-white/15 animate-bounce" style={{ animationDelay: '300ms' }} />
                                 </div>
                             </motion.div>
                         )}

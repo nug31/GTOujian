@@ -29,7 +29,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${inter.variable} ${outfit.variable} font-sans antialiased selection:bg-indigo-500/30 selection:text-indigo-900 bg-slate-950 text-slate-200 transition-colors duration-300`}
+        className={`${inter.variable} ${outfit.variable} font-sans antialiased selection:bg-slate-700/30 selection:text-slate-950 bg-slate-950 text-slate-200 transition-colors duration-300`}
       >
         <div className="fixed inset-0 bg-[radial-gradient(circle_at_top_right,rgba(30,41,59,0.3),transparent)] pointer-events-none z-[-1]" />
         <PageTransition>

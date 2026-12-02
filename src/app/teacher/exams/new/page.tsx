@@ -102,18 +102,18 @@ export default function NewExamPage() {
     };
 
     return (
-        <div className="min-h-screen bg-slate-50 relative pb-12 font-sans selection:bg-indigo-500/30">
+        <div className="min-h-screen glass-bg relative pb-12 font-sans selection:bg-slate-700/30">
             {/* Header */}
-            <header className="bg-white border-b border-slate-200 sticky top-0 z-20 shadow-sm">
+            <header className="bg-white/60 backdrop-blur-xl border-b border-white/70 sticky top-0 z-20 shadow-sm">
                 <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center gap-4">
                     <button
                         onClick={() => router.back()}
-                        className="p-2 -ml-2 text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 transition-colors rounded-xl"
+                        className="p-2 -ml-2 text-slate-400 hover:text-slate-900 hover:bg-slate-100 transition-colors rounded-xl"
                     >
                         <ArrowLeft className="w-5 h-5" />
                     </button>
                     <div className="flex items-center gap-3">
-                        <div className="w-8 h-8 bg-indigo-100 rounded-lg flex items-center justify-center text-indigo-600">
+                        <div className="w-8 h-8 bg-slate-200 rounded-lg flex items-center justify-center text-slate-900">
                             <Save className="w-4 h-4" />
                         </div>
                         <h1 className="font-bold text-lg tracking-tight text-slate-900 font-outfit">Rakit Paket Soal Baru</h1>
@@ -123,7 +123,7 @@ export default function NewExamPage() {
 
             <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
                 {!saved ? (
-                    <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="bg-white rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-slate-200 overflow-hidden">
+                    <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="bg-white/60 backdrop-blur-xl rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-white/70 overflow-hidden">
                         <div className="p-8 border-b border-slate-100 bg-slate-50/50">
                             <h2 className="text-xl font-bold text-slate-900 font-outfit">Detail Spesifikasi Ujian</h2>
                             <p className="text-sm text-slate-500 mt-1.5 leading-relaxed">Lengkapi properti metadata ujian, batas waktu, dan konfigurasi soal (praktik Onshape atau teori esai).</p>
@@ -133,35 +133,35 @@ export default function NewExamPage() {
                             {/* Judul & Deskripsi */}
                             <div className="space-y-5">
                                 <div className="group">
-                                    <label className="block text-sm font-bold text-slate-700 mb-2 group-focus-within:text-indigo-600 transition-colors">Judul Paket Ujian <span className="text-red-500">*</span></label>
+                                    <label className="block text-sm font-bold text-slate-700 mb-2 group-focus-within:text-slate-900 transition-colors">Judul Paket Ujian <span className="text-red-500">*</span></label>
                                     <input
                                         required type="text" value={title} onChange={(e) => setTitle(e.target.value)}
                                         placeholder="Contoh: Desain Velg Racing 17 Inch"
-                                        className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 outline-none focus:bg-white focus:border-indigo-400 focus:ring-4 focus:ring-indigo-500/10 transition-all text-slate-900 text-sm font-medium shadow-sm"
+                                        className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 outline-none focus:bg-white focus:border-slate-500 focus:ring-4 focus:ring-slate-700/10 transition-all text-slate-900 text-sm font-medium shadow-sm"
                                     />
                                 </div>
 
                                 <div className="group">
-                                    <label className="block text-sm font-bold text-slate-700 mb-2 group-focus-within:text-indigo-600 transition-colors">Instruksi Eksekusi / Catatan <span className="text-red-500">*</span></label>
+                                    <label className="block text-sm font-bold text-slate-700 mb-2 group-focus-within:text-slate-900 transition-colors">Instruksi Eksekusi / Catatan <span className="text-red-500">*</span></label>
                                     <textarea
                                         required rows={3} value={description} onChange={(e) => setDescription(e.target.value)}
                                         placeholder="Berikan instruksi teknis (misal: Set units ke mm, gunakan material Carbon Steel, pastikan Center of Mass sesuai)."
-                                        className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 outline-none focus:bg-white focus:border-indigo-400 focus:ring-4 focus:ring-indigo-500/10 transition-all text-slate-900 text-sm font-medium resize-none shadow-sm"
+                                        className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 outline-none focus:bg-white focus:border-slate-500 focus:ring-4 focus:ring-slate-700/10 transition-all text-slate-900 text-sm font-medium resize-none shadow-sm"
                                     />
                                 </div>
                             </div>
 
                             <div className="group">
                                 <div className="flex items-center justify-between mb-2">
-                                    <label className="block text-sm font-bold text-slate-700 group-focus-within:text-indigo-600 transition-colors">Durasi Pengerjaan (Menit) <span className="text-red-500">*</span></label>
+                                    <label className="block text-sm font-bold text-slate-700 group-focus-within:text-slate-900 transition-colors">Durasi Pengerjaan (Menit) <span className="text-red-500">*</span></label>
                                     <label className="flex items-center gap-2 cursor-pointer group/check">
                                         <input 
                                             type="checkbox" 
                                             checked={isUnlimitedDuration} 
                                             onChange={(e) => setIsUnlimitedDuration(e.target.checked)}
-                                            className="w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 transition-all"
+                                            className="w-4 h-4 rounded border-slate-300 text-slate-900 focus:ring-slate-700 transition-all"
                                         />
-                                        <span className="text-xs font-bold text-slate-500 group-hover/check:text-indigo-600 transition-colors">Tanpa Batas Waktu</span>
+                                        <span className="text-xs font-bold text-slate-500 group-hover/check:text-slate-900 transition-colors">Tanpa Batas Waktu</span>
                                     </label>
                                 </div>
                                 <input
@@ -171,17 +171,17 @@ export default function NewExamPage() {
                                     value={duration} 
                                     onChange={(e) => setDuration(e.target.value)}
                                     disabled={isUnlimitedDuration}
-                                    className={`w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 outline-none focus:bg-white focus:border-indigo-400 focus:ring-4 focus:ring-indigo-500/10 transition-all text-slate-900 text-sm font-medium shadow-sm ${isUnlimitedDuration ? 'opacity-50 cursor-not-allowed bg-slate-100' : ''}`}
+                                    className={`w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 outline-none focus:bg-white focus:border-slate-500 focus:ring-4 focus:ring-slate-700/10 transition-all text-slate-900 text-sm font-medium shadow-sm ${isUnlimitedDuration ? 'opacity-50 cursor-not-allowed bg-slate-100' : ''}`}
                                 />
                             </div>
 
                             <div className="group">
-                                <label className="block text-sm font-bold text-slate-700 mb-2 group-focus-within:text-indigo-600 transition-colors">Target Kelas <span className="text-red-500">*</span></label>
+                                <label className="block text-sm font-bold text-slate-700 mb-2 group-focus-within:text-slate-900 transition-colors">Target Kelas <span className="text-red-500">*</span></label>
                                 <select
                                     required
                                     value={targetClass}
                                     onChange={(e) => setTargetClass(e.target.value)}
-                                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 outline-none focus:bg-white focus:border-indigo-400 focus:ring-4 focus:ring-indigo-500/10 transition-all text-slate-900 text-sm font-medium shadow-sm appearance-none"
+                                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 outline-none focus:bg-white focus:border-slate-500 focus:ring-4 focus:ring-slate-700/10 transition-all text-slate-900 text-sm font-medium shadow-sm appearance-none"
                                 >
                                     <option value="Semua Kelas">Semua Kelas</option>
                                     {availableClasses.map((cls) => (
@@ -192,12 +192,12 @@ export default function NewExamPage() {
 
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                                 <div className="group">
-                                    <label className="block text-sm font-bold text-slate-700 mb-2 group-focus-within:text-indigo-600 transition-colors">Tipe Paket <span className="text-red-500">*</span></label>
+                                    <label className="block text-sm font-bold text-slate-700 mb-2 group-focus-within:text-slate-900 transition-colors">Tipe Paket <span className="text-red-500">*</span></label>
                                     <select
                                         required
                                         value={isRemedial ? "true" : "false"}
                                         onChange={(e) => setIsRemedial(e.target.value === "true")}
-                                        className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 outline-none focus:bg-white focus:border-indigo-400 focus:ring-4 focus:ring-indigo-500/10 transition-all text-slate-900 text-sm font-medium shadow-sm appearance-none"
+                                        className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 outline-none focus:bg-white focus:border-slate-500 focus:ring-4 focus:ring-slate-700/10 transition-all text-slate-900 text-sm font-medium shadow-sm appearance-none"
                                     >
                                         <option value="false">Ujian Utama (Reguler)</option>
                                         <option value="true">Ujian Remedial</option>
@@ -206,12 +206,12 @@ export default function NewExamPage() {
 
                                 {isRemedial && (
                                     <div className="group">
-                                        <label className="block text-sm font-bold text-slate-700 mb-2 group-focus-within:text-indigo-600 transition-colors">Pilih Ujian Utama <span className="text-red-500">*</span></label>
+                                        <label className="block text-sm font-bold text-slate-700 mb-2 group-focus-within:text-slate-900 transition-colors">Pilih Ujian Utama <span className="text-red-500">*</span></label>
                                         <select
                                             required
                                             value={parentExamId}
                                             onChange={(e) => setParentExamId(e.target.value)}
-                                            className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 outline-none focus:bg-white focus:border-indigo-400 focus:ring-4 focus:ring-indigo-500/10 transition-all text-slate-900 text-sm font-medium shadow-sm appearance-none"
+                                            className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 outline-none focus:bg-white focus:border-slate-500 focus:ring-4 focus:ring-slate-700/10 transition-all text-slate-900 text-sm font-medium shadow-sm appearance-none"
                                         >
                                             <option value="" disabled>Pilih Sumber Ujian</option>
                                             {exams.filter(e => !e.isRemedial).map((e) => (
@@ -223,12 +223,12 @@ export default function NewExamPage() {
                             </div>
 
                             {/* Final Exam Toggle */}
-                            <div className="bg-blue-50/50 rounded-2xl p-6 border border-blue-100 flex items-center justify-between gap-4">
+                            <div className="bg-slate-100/50 rounded-2xl p-6 border border-slate-200 flex items-center justify-between gap-4">
                                 <div className="flex-1">
-                                    <h4 className="text-sm font-bold text-blue-900 flex items-center gap-2">
+                                    <h4 className="text-sm font-bold text-slate-950 flex items-center gap-2">
                                         <AlertCircle className="w-4 h-4" /> Tandai sebagai Ujian Akhir
                                     </h4>
-                                    <p className="text-[11px] text-blue-700/70 mt-1 font-medium leading-relaxed">
+                                    <p className="text-[11px] text-slate-900/70 mt-1 font-medium leading-relaxed">
                                         Jika diaktifkan, paket soal ini hanya akan muncul di dashboard siswa setelah mereka menyelesaikan seluruh tugas/praktik lainnya.
                                     </p>
                                 </div>
@@ -239,18 +239,18 @@ export default function NewExamPage() {
                                         checked={isFinalExam}
                                         onChange={(e) => setIsFinalExam(e.target.checked)}
                                     />
-                                    <div className="w-11 h-6 bg-slate-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                                    <div className="w-11 h-6 bg-slate-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-slate-400 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-slate-900"></div>
                                 </label>
                             </div>
 
                             {/* Exam Type Selection */}
                             <div className="pt-2">
-                                <label className="block text-sm font-bold text-slate-700 mb-3 group-focus-within:text-indigo-600 transition-colors">Tipe Ujian <span className="text-red-500">*</span></label>
+                                <label className="block text-sm font-bold text-slate-700 mb-3 group-focus-within:text-slate-900 transition-colors">Tipe Ujian <span className="text-red-500">*</span></label>
                                 <div className="grid grid-cols-2 gap-4">
                                     <button
                                         type="button"
                                         onClick={() => setExamType('practice')}
-                                        className={`px-5 py-6 rounded-2xl border-2 transition-all flex flex-col items-center gap-2 ${examType === 'practice' ? 'border-indigo-600 bg-indigo-50 ring-4 ring-indigo-500/5' : 'border-slate-100 bg-slate-50 hover:border-slate-200 text-slate-600'}`}
+                                        className={`px-5 py-6 rounded-2xl border-2 transition-all flex flex-col items-center gap-2 ${examType === 'practice' ? 'border-slate-900 bg-slate-100 ring-4 ring-slate-700/5' : 'border-slate-100 bg-slate-50 hover:border-slate-200 text-slate-600'}`}
                                     >
                                         <span className="font-bold text-sm font-outfit">Praktik (CAD)</span>
                                         <span className="text-[10px] uppercase font-bold tracking-widest opacity-50">Blueprint CAD</span>
@@ -273,7 +273,7 @@ export default function NewExamPage() {
                                         <button
                                             type="button"
                                             onClick={() => setQuestions([...questions, { text: "" }])}
-                                            className="text-[11px] font-bold text-indigo-600 hover:text-white hover:bg-indigo-600 bg-white px-4 py-2 rounded-xl border-2 border-indigo-100 hover:border-indigo-600 transition-all uppercase tracking-wider flex items-center gap-1.5 shadow-sm"
+                                            className="text-[11px] font-bold text-slate-900 hover:text-white hover:bg-slate-900 bg-white/60 px-4 py-2 rounded-xl border-2 border-slate-200 hover:border-slate-900 transition-all uppercase tracking-wider flex items-center gap-1.5 shadow-sm"
                                         >
                                             + Tambah Baris Soal
                                         </button>
@@ -286,9 +286,9 @@ export default function NewExamPage() {
                                     )}
 
                                     {questions.map((q, idx) => (
-                                        <div key={idx} className="relative group bg-slate-50/30 border border-slate-200 rounded-2xl p-5 hover:border-indigo-200 hover:bg-white transition-all shadow-sm">
+                                        <div key={idx} className="relative group bg-slate-50/30 border border-slate-200 rounded-2xl p-5 hover:border-slate-300 hover:bg-white transition-all shadow-sm">
                                             <div className="flex items-start gap-4">
-                                                <div className="mt-2 w-7 h-7 flex-shrink-0 bg-white border border-slate-200 rounded-lg flex items-center justify-center text-xs font-bold text-slate-400 font-mono">
+                                                <div className="mt-2 w-7 h-7 flex-shrink-0 bg-white/60 border border-slate-200 rounded-lg flex items-center justify-center text-xs font-bold text-slate-400 font-mono">
                                                     {idx + 1}
                                                 </div>
                                                 <textarea
@@ -344,10 +344,10 @@ export default function NewExamPage() {
                                 ) : (
                                     <div
                                         onClick={() => fileInputRef.current?.click()}
-                                        className="border-2 border-dashed border-slate-300 bg-slate-50/50 hover:bg-indigo-50/30 hover:border-indigo-300 transition-all rounded-2xl p-10 flex flex-col items-center justify-center cursor-pointer group shadow-sm hover:shadow-md"
+                                        className="border-2 border-dashed border-slate-300 bg-slate-50/50 hover:bg-slate-100/30 hover:border-slate-400 transition-all rounded-2xl p-10 flex flex-col items-center justify-center cursor-pointer group shadow-sm hover:shadow-md"
                                     >
-                                        <div className="w-14 h-14 bg-white rounded-full shadow-[0_0_15px_rgba(0,0,0,0.05)] flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                                            <ImageIcon className="w-6 h-6 text-indigo-500" />
+                                        <div className="w-14 h-14 bg-white/60 rounded-full shadow-[0_0_15px_rgba(0,0,0,0.05)] flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                                            <ImageIcon className="w-6 h-6 text-slate-700" />
                                         </div>
                                         <p className="text-sm font-bold text-slate-800 mb-1">Klik untuk meramban berkas gambar</p>
                                         <p className="text-xs text-slate-500 font-medium">Unggah JPG atau PNG beresolusi tinggi (Maks 5MB)</p>
@@ -371,17 +371,17 @@ export default function NewExamPage() {
                             </div>
 
                             <div className="pt-6 flex justify-end gap-3 mt-8">
-                                <button type="button" onClick={() => router.back()} className="px-6 py-3 text-slate-600 font-bold bg-white border border-slate-200 hover:bg-slate-50 hover:text-slate-900 text-sm rounded-xl transition-all shadow-sm" disabled={isUploading}>
+                                <button type="button" onClick={() => router.back()} className="px-6 py-3 text-slate-600 font-bold bg-white/60 border border-slate-200 hover:bg-slate-50 hover:text-slate-900 text-sm rounded-xl transition-all shadow-sm" disabled={isUploading}>
                                     Batalkan
                                 </button>
-                                <button type="submit" disabled={isUploading} className="px-8 py-3 bg-indigo-600 hover:bg-indigo-500 disabled:opacity-60 text-white font-bold text-sm rounded-xl shadow-[0_0_15px_rgba(79,70,229,0.3)] hover:shadow-[0_0_20px_rgba(79,70,229,0.4)] transition-all flex items-center uppercase tracking-wide border border-indigo-500">
+                                <button type="submit" disabled={isUploading} className="px-8 py-3 bg-slate-900 hover:bg-slate-700 disabled:opacity-60 text-white font-bold text-sm rounded-xl shadow-[0_0_15px_rgba(15,23,42,0.3)] hover:shadow-[0_0_20px_rgba(15,23,42,0.4)] transition-all flex items-center uppercase tracking-wide border border-slate-700">
                                     {isUploading ? <><Loader2 className="w-4 h-4 mr-2.5 animate-spin" /> Merekam Payload...</> : <><Save className="w-4 h-4 mr-2.5" /> Publikasikan Soal</>}
                                 </button>
                             </div>
                         </form>
                     </motion.div>
                 ) : (
-                    <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="flex flex-col items-center justify-center py-20 bg-white rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-slate-200">
+                    <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="flex flex-col items-center justify-center py-20 bg-white/60 backdrop-blur-xl rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-white/70">
                         <div className="w-20 h-20 bg-green-50 text-green-500 rounded-full flex items-center justify-center mb-6 shadow-inner ring-4 ring-green-50/50">
                             <CheckCircle2 className="w-10 h-10" />
                         </div>
@@ -389,7 +389,7 @@ export default function NewExamPage() {
                         <p className="text-slate-500 mb-10 max-w-sm text-center leading-relaxed font-medium">
                             Paket konfigurasi soal baru ujian praktik telah diamankan dalam *database* bank soal GTO.
                         </p>
-                        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-slate-200 border-t-indigo-600"></div>
+                        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-slate-200 border-t-slate-900"></div>
                     </motion.div>
                 )}
             </main>
