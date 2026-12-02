@@ -316,17 +316,17 @@ export default function ExamPage({ params: paramsPromise }: { params: Promise<{ 
             <div className="min-h-screen flex flex-col items-center justify-center gap-4 p-10 text-center glass-bg">
                 <p className="text-lg font-bold text-slate-800">Soal ini sedang tidak aktif.</p>
                 <p className="text-sm text-slate-500">Silakan hubungi guru Anda.</p>
-                <button onClick={() => router.push("/student")} className="px-5 py-2.5 rounded-xl bg-white/15 text-white text-sm font-bold">Kembali ke Dashboard</button>
+                <button onClick={() => router.push("/student")} className="px-5 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-bold">Kembali ke Dashboard</button>
             </div>
         );
     }
 
     return (
-        <div className="min-h-screen bg-slate-950 flex flex-col lg:h-screen lg:max-h-screen lg:overflow-hidden relative text-slate-200">
-            {/* Dark background decorations */}
+        <div className="min-h-screen glass-bg flex flex-col lg:h-screen lg:max-h-screen lg:overflow-hidden relative text-slate-700">
+            {/* Background decorations */}
             <div className="absolute top-0 left-0 w-full h-full overflow-hidden z-0 pointer-events-none">
-                <div className="absolute top-[-10%] left-[-10%] w-96 h-96 bg-white/5 rounded-full blur-3xl animate-pulse-slow" />
-                <div className="absolute bottom-[-10%] right-[-10%] w-[30rem] h-[30rem] bg-white/5 rounded-full blur-3xl" />
+                <div className="absolute top-[-10%] left-[-10%] w-96 h-96 bg-slate-300/30 rounded-full blur-3xl animate-pulse-slow" />
+                <div className="absolute bottom-[-10%] right-[-10%] w-[30rem] h-[30rem] bg-slate-300/30 rounded-full blur-3xl" />
             </div>
 
 
@@ -393,34 +393,34 @@ export default function ExamPage({ params: paramsPromise }: { params: Promise<{ 
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
-                        className="fixed inset-0 z-50 bg-slate-950/95 flex items-center justify-center p-4"
+                        className="fixed inset-0 z-50 bg-slate-300/40 backdrop-blur-md flex items-center justify-center p-4"
                     >
                         <motion.div
                             initial={{ opacity: 0, y: 30, scale: 0.97 }}
                             animate={{ opacity: 1, y: 0, scale: 1 }}
                             exit={{ opacity: 0, y: -20 }}
                             transition={{ duration: 0.3 }}
-                            className="bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto hidden-scrollbar relative"
+                            className="bg-white/80 backdrop-blur-xl border border-slate-200 rounded-2xl shadow-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto hidden-scrollbar relative"
                         >
                             {/* Header */}
-                            <div className="bg-gradient-to-r from-slate-800 to-slate-900 border-b border-slate-800 px-6 py-5">
+                            <div className="bg-gradient-to-r from-white/80 to-white/40 border-b border-slate-200 px-6 py-5">
                                 <div className="flex items-center gap-3 mb-1">
-                                    <div className="w-9 h-9 bg-amber-500/10 border border-amber-500/20 rounded-lg flex items-center justify-center shadow-[0_0_15px_rgba(245,158,11,0.2)]">
-                                        <ShieldAlert className="w-5 h-5 text-amber-400" />
+                                    <div className="w-9 h-9 bg-amber-50 border border-amber-200 rounded-lg flex items-center justify-center shadow-[0_0_15px_rgba(245,158,11,0.2)]">
+                                        <ShieldAlert className="w-5 h-5 text-amber-600" />
                                     </div>
-                                    <h2 className="text-lg font-bold text-white tracking-wide">Peraturan Ujian</h2>
+                                    <h2 className="text-lg font-bold text-slate-900 tracking-wide">Peraturan Ujian</h2>
                                 </div>
-                                <p className="text-slate-400 text-sm ml-12">Panduan kewajiban bagi seluruh peserta ujian</p>
+                                <p className="text-slate-500 text-sm ml-12">Panduan kewajiban bagi seluruh peserta ujian</p>
                             </div>
 
                             {/* Exam info badge */}
                             <div className="px-6 pt-5">
-                                <div className="glass-dark border border-white/30 rounded-xl px-4 py-3 flex items-start gap-3 relative overflow-hidden">
-                                    <div className="absolute left-0 top-0 bottom-0 w-1 bg-white/15"></div>
-                                    <BookOpen className="w-4 h-4 text-slate-300 mt-0.5 flex-shrink-0" />
+                                <div className="glass border border-slate-900 rounded-xl px-4 py-3 flex items-start gap-3 relative overflow-hidden">
+                                    <div className="absolute left-0 top-0 bottom-0 w-1 bg-slate-900"></div>
+                                    <BookOpen className="w-4 h-4 text-slate-600 mt-0.5 flex-shrink-0" />
                                     <div>
-                                        <p className="font-semibold text-white text-sm tracking-wide">{exam.title}</p>
-                                        <p className="text-slate-200/70 text-xs mt-1">Durasi Ujian: <span className="text-slate-200 font-medium">{exam.duration}</span></p>
+                                        <p className="font-semibold text-slate-900 text-sm tracking-wide">{exam.title}</p>
+                                        <p className="text-slate-500 text-xs mt-1">Durasi Ujian: <span className="text-slate-700 font-medium">{exam.duration}</span></p>
                                     </div>
                                 </div>
                             </div>
@@ -437,8 +437,8 @@ export default function ExamPage({ params: paramsPromise }: { params: Promise<{ 
                                         exam.examType === 'theory' ? "Jawab dengan teliti sebelum waktu habis." : "Lampirkan link dokumen jawaban Anda sebelum timer habis.",
                                         exam.examType === 'theory' ? "Klik tombol kirim setelah selesai mengerjakan." : "Pastikan link sharing Onshape sudah aktif sebelum dikirim.",
                                     ].map((rule, i) => (
-                                        <li key={i} className="flex items-start gap-3 text-sm text-slate-300">
-                                            <span className="w-6 h-6 bg-slate-800 border border-slate-700 rounded-full text-[10px] font-bold text-slate-400 flex items-center justify-center flex-shrink-0 shadow-sm">{i + 1}</span>
+                                        <li key={i} className="flex items-start gap-3 text-sm text-slate-600">
+                                            <span className="w-6 h-6 bg-slate-100 border border-slate-200 rounded-full text-[10px] font-bold text-slate-500 flex items-center justify-center flex-shrink-0 shadow-sm">{i + 1}</span>
                                             <span className="mt-0.5 leading-relaxed">{rule}</span>
                                         </li>
                                     ))}
@@ -447,9 +447,9 @@ export default function ExamPage({ params: paramsPromise }: { params: Promise<{ 
 
                             {/* Warning box */}
                             <div className="px-6 pt-4 pb-4">
-                                <div className="bg-red-950/30 border border-red-900/50 rounded-lg px-4 py-3.5 flex items-start gap-3">
-                                    <AlertCircle className="w-4 h-4 text-red-400 flex-shrink-0 mt-0.5" />
-                                    <p className="text-xs text-red-200/90 leading-relaxed font-outfit">
+                                <div className="bg-red-50 border border-red-200 rounded-lg px-4 py-3.5 flex items-start gap-3">
+                                    <AlertCircle className="w-4 h-4 text-red-600 flex-shrink-0 mt-0.5" />
+                                    <p className="text-xs text-red-700 leading-relaxed font-outfit">
                                         Setelah Anda menekan <strong>Mulai Mengerjakan</strong>, timer siber akan bergulir dan browser akan mengunci aktivitas navigasi Anda.
                                     </p>
                                 </div>
@@ -457,14 +457,14 @@ export default function ExamPage({ params: paramsPromise }: { params: Promise<{ 
 
                             {/* Checkbox + Button */}
                             <div className="px-6 pb-6 space-y-5">
-                                <label className="flex items-start gap-3 cursor-pointer group p-3 rounded-lg hover:bg-slate-800/50 transition-colors border border-transparent hover:border-slate-700/50">
+                                <label className="flex items-start gap-3 cursor-pointer group p-3 rounded-lg hover:bg-white/60 transition-colors border border-transparent hover:border-slate-200">
                                     <input
                                         type="checkbox"
                                         checked={agreedToRules}
                                         onChange={(e) => setAgreedToRules(e.target.checked)}
-                                        className="w-4 h-4 accent-slate-300 cursor-pointer mt-0.5"
+                                        className="w-4 h-4 accent-slate-900 cursor-pointer mt-0.5"
                                     />
-                                    <span className="text-sm text-slate-400 group-hover:text-slate-300 transition-colors">
+                                    <span className="text-sm text-slate-500 group-hover:text-slate-700 transition-colors">
                                         Saya bersumpah mematuhi seluruh kode etik ujian ini dan menerima konsekuensinya apabila terbukti melanggar.
                                     </span>
                                 </label>
@@ -472,7 +472,7 @@ export default function ExamPage({ params: paramsPromise }: { params: Promise<{ 
                                 <button
                                     onClick={handleStartExam}
                                     disabled={!agreedToRules}
-                                    className="w-full bg-white/15 hover:bg-white/25 disabled:bg-slate-800 disabled:text-slate-600 disabled:border-slate-700 disabled:cursor-not-allowed border border-white/30 text-white font-bold tracking-wide py-3.5 px-4 rounded-xl shadow-[0_0_20px_rgba(255,255,255,0.3)] hover:shadow-[0_0_25px_rgba(255,255,255,0.5)] transition-all uppercase text-sm font-outfit"
+                                    className="w-full bg-slate-900 hover:bg-slate-800 disabled:bg-slate-200 disabled:text-slate-400 disabled:border-slate-200 disabled:cursor-not-allowed border border-slate-900 text-white font-bold tracking-wide py-3.5 px-4 rounded-xl shadow-[0_0_20px_rgba(15,23,42,0.15)] hover:shadow-[0_0_25px_rgba(15,23,42,0.25)] transition-all uppercase text-sm font-outfit"
                                 >
                                     Mulai Mengerjakan
                                 </button>
@@ -483,20 +483,20 @@ export default function ExamPage({ params: paramsPromise }: { params: Promise<{ 
             </AnimatePresence>
 
             {/* ===== EXAM HEADER ===== */}
-            <header className="glass-dark border-b border-slate-800/50 text-white flex-shrink-0 z-10 sticky top-0">
+            <header className="glass border-b border-white/60 text-slate-900 flex-shrink-0 z-10 sticky top-0">
                 <div className="px-4 sm:px-6 h-16 flex items-center justify-between">
                     <div className="flex items-center gap-3">
-                        <div className="w-9 h-9 bg-slate-800 rounded-lg flex items-center justify-center border border-slate-700 shadow-inner">
-                            <Wrench className="w-5 h-5 text-slate-300" />
+                        <div className="w-9 h-9 bg-slate-100 rounded-lg flex items-center justify-center border border-slate-200 shadow-inner">
+                            <Wrench className="w-5 h-5 text-slate-600" />
                         </div>
-                        <span className="font-extrabold text-2xl tracking-tighter font-outfit bg-clip-text text-transparent bg-gradient-to-r from-slate-300 to-slate-300">
+                        <span className="font-extrabold text-2xl tracking-tighter font-outfit bg-clip-text text-transparent bg-gradient-to-r from-slate-900 to-slate-600">
                             GTO
                         </span>
-                        <div className="h-5 w-px bg-slate-700" />
-                        <span className="text-slate-400 text-xs font-mono tracking-wider hidden sm:inline-block">ID: {params.id.split('-')[0]}</span>
+                        <div className="h-5 w-px bg-slate-300" />
+                        <span className="text-slate-500 text-xs font-mono tracking-wider hidden sm:inline-block">ID: {params.id.split('-')[0]}</span>
                     </div>
 
-                    <div className={`flex items-center gap-2.5 px-5 py-1.5 rounded-full border shadow-inner ${isLowTime ? 'bg-red-500/10 text-red-400 border-red-500/30 shadow-red-500/10 animate-pulse' : 'bg-slate-900/60 text-slate-200 border-slate-700/50 shadow-black/20'
+                    <div className={`flex items-center gap-2.5 px-5 py-1.5 rounded-full border shadow-inner ${isLowTime ? 'bg-red-50 text-red-600 border-red-200 shadow-red-500/10 animate-pulse' : 'bg-white/60 text-slate-700 border-slate-200/70 shadow-slate-200/50'
                         }`}>
                         <Clock className="w-4 h-4" />
                         <span className="font-mono font-medium text-lg tracking-widest">{isUnlimited ? "--:--:--" : formatTime(timeLeft)}</span>
@@ -507,26 +507,26 @@ export default function ExamPage({ params: paramsPromise }: { params: Promise<{ 
             {/* ===== MAIN SPLIT VIEW ===== */}
             <main className="flex-1 flex flex-col lg:flex-row overflow-y-auto lg:overflow-hidden z-10">
                 {/* Left pane: Blueprint Display (Floating style) */}
-                <div className="flex-1 flex flex-col p-4 lg:p-6 lg:border-r border-slate-800/60 overflow-y-auto min-h-[600px] lg:min-h-0">
+                <div className="flex-1 flex flex-col p-4 lg:p-6 lg:border-r border-slate-200/70 overflow-y-auto min-h-[600px] lg:min-h-0">
                     <div className="mb-4">
-                        <h1 className="text-2xl font-bold text-white mb-1.5 font-outfit tracking-wide">{exam.title}</h1>
-                        <p className="text-slate-400 text-sm max-w-2xl leading-relaxed whitespace-pre-wrap">
+                        <h1 className="text-2xl font-bold text-slate-900 mb-1.5 font-outfit tracking-wide">{exam.title}</h1>
+                        <p className="text-slate-500 text-sm max-w-2xl leading-relaxed whitespace-pre-wrap">
                             {exam.description}
                         </p>
                     </div>
 
                     <div className="flex-1 w-full h-full flex items-center justify-center pt-2">
                         {/* Blueprint Container */}
-                        <div className="relative w-full h-full glass-dark rounded-2xl p-3 flex flex-col shadow-[0_8px_32px_rgba(0,0,0,0.3)]">
-                            <div className="flex items-center justify-between px-2 pb-3 pt-1 border-b border-slate-700/50 mb-3">
-                                <span className="text-xs font-bold text-slate-300 tracking-widest uppercase flex items-center gap-2">
-                                    <div className="w-2 h-2 rounded-full bg-white/15 animate-pulse"></div>
+                        <div className="relative w-full h-full glass rounded-2xl p-3 flex flex-col shadow-[0_8px_32px_rgba(15,23,42,0.08)]">
+                            <div className="flex items-center justify-between px-2 pb-3 pt-1 border-b border-slate-200/70 mb-3">
+                                <span className="text-xs font-bold text-slate-600 tracking-widest uppercase flex items-center gap-2">
+                                    <div className="w-2 h-2 rounded-full bg-slate-900 animate-pulse"></div>
                                     Live Blueprint Viewer
                                 </span>
                                 <span className="text-xs text-slate-500 font-mono">Render: {exam.imageUrl ? 'Active' : 'N/A'}</span>
                             </div>
 
-                            <div className="relative flex-1 bg-[#ffffff] rounded-xl overflow-hidden shadow-inner flex items-center justify-center border border-slate-700">
+                            <div className="relative flex-1 bg-[#ffffff] rounded-xl overflow-hidden shadow-inner flex items-center justify-center border border-slate-200">
                                 {exam.imageUrl ? (
                                     /* eslint-disable-next-line @next/next/no-img-element */
                                     <img
@@ -536,7 +536,7 @@ export default function ExamPage({ params: paramsPromise }: { params: Promise<{ 
                                         style={{ filter: 'contrast(1.05) brightness(0.98)' }}
                                     />
                                 ) : (
-                                    <div className="text-slate-400 text-center p-8">
+                                    <div className="text-slate-500 text-center p-8">
                                         <BookOpen className="w-12 h-12 mx-auto mb-4 opacity-20" />
                                         <p className="text-sm font-medium">Referensi Visual Tidak Tersedia</p>
                                         <p className="text-xs mt-1">Gunakan deskripsi teks untuk mengerjakan soal.</p>
@@ -548,7 +548,7 @@ export default function ExamPage({ params: paramsPromise }: { params: Promise<{ 
                 </div>
 
                 {/* Right pane: Submission Form (Glass pane) */}
-                <div className="w-full lg:w-[480px] glass-dark border-l-0 lg:border-l border-slate-700/50 flex flex-col overflow-y-auto hidden-scrollbar z-10 shadow-2xl">
+                <div className="w-full lg:w-[480px] glass border-l-0 lg:border-l border-slate-200/70 flex flex-col overflow-y-auto hidden-scrollbar z-10 shadow-2xl">
                     <div className="p-6 md:p-8">
                         {!submitted ? (
                             <motion.div
@@ -557,8 +557,8 @@ export default function ExamPage({ params: paramsPromise }: { params: Promise<{ 
                                 className="flex flex-col h-full"
                             >
                                 <div className="mb-8">
-                                    <h2 className="text-xl font-bold text-white mb-2 font-outfit">Lembar Jawaban</h2>
-                                    <p className="text-slate-400 text-sm leading-relaxed">
+                                    <h2 className="text-xl font-bold text-slate-900 mb-2 font-outfit">Lembar Jawaban</h2>
+                                    <p className="text-slate-500 text-sm leading-relaxed">
                                         {exam.examType === 'theory' 
                                           ? 'Silakan isi jawaban Anda untuk pertanyaan logika/teori di bawah ini.' 
                                           : 'Pintu terakhir mesin penjawab. Tautkan cetak biru hasil rancangan 3D Anda di sini.'}
@@ -569,32 +569,32 @@ export default function ExamPage({ params: paramsPromise }: { params: Promise<{ 
                                     <div className="space-y-6 mb-8 overflow-y-auto max-h-[400px] pr-2 custom-scrollbar">
                                         {exam.questions && exam.questions.length > 0 ? (
                                             exam.questions.map((q: any, idx: number) => (
-                                                <div key={idx} className="bg-slate-900/40 border border-slate-800 rounded-xl p-5 shadow-sm">
-                                                    <p className="text-slate-200 text-sm font-bold mb-3 flex items-start gap-2">
-                                                        <span className="text-slate-300 font-mono">Q{idx + 1}.</span>
+                                                <div key={idx} className="bg-white/50 border border-slate-200 rounded-xl p-5 shadow-sm">
+                                                    <p className="text-slate-700 text-sm font-bold mb-3 flex items-start gap-2">
+                                                        <span className="text-slate-600 font-mono">Q{idx + 1}.</span>
                                                         {q.text}
                                                     </p>
                                                     <textarea
                                                         value={answers[idx] || ""}
                                                         onChange={(e) => setAnswers(prev => ({...prev, [idx]: e.target.value}))}
                                                         placeholder="Tulis jawaban Anda di sini..."
-                                                        className="w-full bg-slate-950/50 border border-slate-700 rounded-lg p-3 text-sm text-white focus:border-white/40 outline-none transition-all resize-none min-h-[100px]"
+                                                        className="w-full bg-white/70 border border-slate-200 rounded-lg p-3 text-sm text-slate-900 focus:border-slate-400 outline-none transition-all resize-none min-h-[100px]"
                                                     />
                                                 </div>
                                             ))
                                         ) : (
-                                            <div className="bg-amber-950/20 border border-amber-900/50 rounded-xl p-6 text-center">
+                                            <div className="bg-amber-50 border border-amber-200 rounded-xl p-6 text-center">
                                                 <AlertCircle className="w-8 h-8 text-amber-500 mx-auto mb-2" />
-                                                <p className="text-amber-200 text-xs font-medium">Soal belum dikonfigurasi oleh guru.</p>
+                                                <p className="text-amber-800 text-xs font-medium">Soal belum dikonfigurasi oleh guru.</p>
                                             </div>
                                         )}
                                     </div>
                                 ) : (
-                                    <div className="bg-white/10 border border-white/20 rounded-xl p-5 mb-8 backdrop-blur-md">
-                                        <h3 className="flex items-center text-sm font-semibold text-slate-200 mb-3 tracking-wide">
+                                    <div className="bg-white/50 border border-white/70 rounded-xl p-5 mb-8 backdrop-blur-md">
+                                        <h3 className="flex items-center text-sm font-semibold text-slate-700 mb-3 tracking-wide">
                                             <Info className="w-4 h-4 mr-2" /> Instruksi Pengiriman
                                         </h3>
-                                        <ol className="list-decimal list-inside text-sm text-slate-100/80 space-y-2.5 ml-1 marker:text-slate-300">
+                                        <ol className="list-decimal list-inside text-sm text-slate-700 space-y-2.5 ml-1 marker:text-slate-500">
                                             <li>Buka platform <strong>Onshape</strong> di lingkungan kerja baru.</li>
                                             <li>Lakukan perakitan 3D berdasarkan blueprint teknis.</li>
                                             <li>Tekan <strong>Share</strong> / Bagikan pada menu atas.</li>
@@ -606,7 +606,7 @@ export default function ExamPage({ params: paramsPromise }: { params: Promise<{ 
                                                 href={isAndroid ? "intent://cad.onshape.com#Intent;scheme=https;package=com.onshape.app;end" : "https://cad.onshape.com"}
                                                 target="_blank"
                                                 rel="noopener noreferrer"
-                                                className="text-xs bg-white/10 text-slate-200 border border-white/30 px-4 py-2 rounded-lg font-medium hover:bg-white/20 hover:text-white transition-all flex items-center shadow-[0_0_10px_rgba(255,255,255,0.1)]"
+                                                className="text-xs bg-white/50 text-slate-700 border border-slate-900 px-4 py-2 rounded-lg font-medium hover:bg-white hover:text-slate-900 transition-all flex items-center shadow-[0_0_10px_rgba(15,23,42,0.06)]"
                                             >
                                                 {isAndroid ? "Jalankan Aplikasi Onshape" : "Akses Ruang Onshape"} <ExternalLink className="ml-2 w-3.5 h-3.5" />
                                             </a>
@@ -614,22 +614,22 @@ export default function ExamPage({ params: paramsPromise }: { params: Promise<{ 
                                     </div>
                                 )}
 
-                                <form onSubmit={handleSubmit} className="mt-auto pt-4 border-t border-slate-800">
+                                <form onSubmit={handleSubmit} className="mt-auto pt-4 border-t border-slate-200">
                                     {exam.examType === 'practice' && (
                                         <div className="mb-6">
-                                            <label className="block text-sm font-medium text-slate-300 mb-2">
+                                            <label className="block text-sm font-medium text-slate-600 mb-2">
                                                 Tautan (Link) Dokumen Onshape
                                             </label>
                                             <div className="relative group">
                                                 <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                                                    <LinkIcon className="h-5 w-5 text-slate-500 group-focus-within:text-slate-300 transition-colors" />
+                                                    <LinkIcon className="h-5 w-5 text-slate-500 group-focus-within:text-slate-700 transition-colors" />
                                                 </div>
                                                 <input
                                                     type="url"
                                                     required
                                                     value={onshapeLink}
                                                     onChange={(e) => setOnshapeLink(e.target.value)}
-                                                    className="block w-full pl-10 pr-3 py-3.5 bg-slate-900/50 border border-slate-700 rounded-xl focus:ring-2 focus:ring-white/30 focus:border-white/40 text-sm transition-all text-white placeholder-slate-600 outline-none"
+                                                    className="block w-full pl-10 pr-3 py-3.5 bg-white/70 border border-slate-200 rounded-xl focus:ring-2 focus:ring-slate-300 focus:border-slate-400 text-sm transition-all text-slate-900 placeholder-slate-400 outline-none"
                                                     placeholder="https://cad.onshape.com/documents/..."
                                                 />
                                             </div>
@@ -637,27 +637,27 @@ export default function ExamPage({ params: paramsPromise }: { params: Promise<{ 
                                     )}
 
                                     {exam.examType === 'practice' && (
-                                        <div className="bg-amber-950/20 rounded-lg p-3.5 flex items-start mb-6 border border-amber-500/20">
+                                        <div className="bg-amber-50 rounded-lg p-3.5 flex items-start mb-6 border border-amber-200">
                                             <AlertCircle className="w-4 h-4 text-amber-500 mr-2.5 mt-0.5 flex-shrink-0" />
-                                            <p className="text-xs text-amber-200/80 leading-relaxed">Sistem tidak dapat menilai tautan privat. Pastikan mode pembagian publik telah diaktifkan, atau risiko pengurangan poin berlaku.</p>
+                                            <p className="text-xs text-amber-800 leading-relaxed">Sistem tidak dapat menilai tautan privat. Pastikan mode pembagian publik telah diaktifkan, atau risiko pengurangan poin berlaku.</p>
                                         </div>
                                     )}
 
                                     {timeLeft <= 0 && (
-                                        <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="bg-red-950/30 rounded-lg p-3.5 flex items-start mb-6 border border-red-500/30">
-                                            <AlertCircle className="w-4 h-4 text-red-400 mr-2.5 mt-0.5 flex-shrink-0" />
-                                            <p className="text-xs text-red-200/90 font-medium leading-relaxed">Timer komputasi telah mendatar nol. Penyerahan pada titik ini akan dicatat dalam database sebagai [LATE SUBMISSION].</p>
+                                        <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="bg-red-50 rounded-lg p-3.5 flex items-start mb-6 border border-red-200">
+                                            <AlertCircle className="w-4 h-4 text-red-600 mr-2.5 mt-0.5 flex-shrink-0" />
+                                            <p className="text-xs text-red-700 font-medium leading-relaxed">Timer komputasi telah mendatar nol. Penyerahan pada titik ini akan dicatat dalam database sebagai [LATE SUBMISSION].</p>
                                         </motion.div>
                                     )}
 
                                     <div className="space-y-4">
                                         {submitError && (
-                                            <div className="p-3 bg-red-950/40 border border-red-500/50 rounded-lg text-red-200 text-xs flex items-center gap-2">
+                                            <div className="p-3 bg-red-50 border border-red-200 rounded-lg text-red-700 text-xs flex items-center gap-2">
                                                 <AlertCircle className="w-4 h-4 text-red-500" /> {submitError}
                                             </div>
                                         )}
                                         {submitSuccess && (
-                                            <div className="p-3 bg-emerald-950/40 border border-emerald-500/50 rounded-lg text-emerald-200 text-xs flex items-center gap-2">
+                                            <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-lg text-emerald-700 text-xs flex items-center gap-2">
                                                 <CheckCircle2 className="w-4 h-4 text-emerald-500" /> Berhasil Dikirim! Mengalihkan...
                                             </div>
                                         )}
@@ -665,15 +665,15 @@ export default function ExamPage({ params: paramsPromise }: { params: Promise<{ 
                                             type="submit"
                                             disabled={isSubmitting || submitted}
                                             className={`w-full font-bold tracking-wide uppercase text-sm py-4 px-4 rounded-xl shadow-lg transition-all flex items-center justify-center gap-2 font-outfit ${isSubmitting || submitted
-                                                ? 'bg-slate-800 text-slate-500 cursor-not-allowed border border-slate-700'
+                                                ? 'bg-slate-100 text-slate-500 cursor-not-allowed border border-slate-200'
                                                 : timeLeft <= 0
-                                                    ? 'bg-red-600 hover:bg-red-500 shadow-red-900/50 text-white'
-                                                    : 'bg-white/15 hover:bg-white/25 text-white hover:shadow-[0_0_20px_rgba(255,255,255,0.4)] border border-white/30'
+                                                    ? 'bg-red-600 hover:bg-red-500 shadow-red-900/20 text-white'
+                                                    : 'bg-slate-900 hover:bg-slate-800 text-white hover:shadow-[0_0_20px_rgba(15,23,42,0.2)] border border-slate-900'
                                                 }`}
                                         >
                                             {isSubmitting ? (
                                                 <>
-                                                    <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                                                    <div className="w-5 h-5 border-2 border-slate-300 border-t-slate-600 rounded-full animate-spin" />
                                                     MENGIRIM...
                                                 </>
                                             ) : submitted ? (
@@ -693,17 +693,17 @@ export default function ExamPage({ params: paramsPromise }: { params: Promise<{ 
                                 animate={{ opacity: 1, scale: 1 }}
                                 className="flex flex-col items-center justify-center h-full text-center py-12"
                             >
-                                <div className="w-20 h-20 bg-green-500/10 border border-green-500/20 text-green-400 rounded-full flex items-center justify-center mb-6 shadow-[0_0_30px_rgba(34,197,94,0.2)]">
+                                <div className="w-20 h-20 bg-green-500/10 border border-green-500/20 text-green-600 rounded-full flex items-center justify-center mb-6 shadow-[0_0_30px_rgba(34,197,94,0.2)]">
                                     <CheckCircle2 className="w-10 h-10" />
                                 </div>
-                                <h2 className="text-3xl font-bold text-white mb-3 font-outfit tracking-wide">Transmisi Sukses</h2>
-                                <p className="text-slate-400 mb-8 max-w-[280px] leading-relaxed">
+                                <h2 className="text-3xl font-bold text-slate-900 mb-3 font-outfit tracking-wide">Transmisi Sukses</h2>
+                                <p className="text-slate-500 mb-8 max-w-[280px] leading-relaxed">
                                     Data ujian berhasil dienkripsi dan dikirim ke server inti. Memutus sambungan...
                                 </p>
                                 <div className="flex gap-2">
-                                    <div className="w-2 h-2 rounded-full bg-white/15 animate-bounce" style={{ animationDelay: '0ms' }} />
-                                    <div className="w-2 h-2 rounded-full bg-white/15 animate-bounce" style={{ animationDelay: '150ms' }} />
-                                    <div className="w-2 h-2 rounded-full bg-white/15 animate-bounce" style={{ animationDelay: '300ms' }} />
+                                    <div className="w-2 h-2 rounded-full bg-slate-900 animate-bounce" style={{ animationDelay: '0ms' }} />
+                                    <div className="w-2 h-2 rounded-full bg-slate-900 animate-bounce" style={{ animationDelay: '150ms' }} />
+                                    <div className="w-2 h-2 rounded-full bg-slate-900 animate-bounce" style={{ animationDelay: '300ms' }} />
                                 </div>
                             </motion.div>
                         )}
