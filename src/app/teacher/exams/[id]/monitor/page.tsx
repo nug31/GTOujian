@@ -26,7 +26,7 @@ export default function ExamMonitorPage({ params: paramsPromise }: { params: Pro
 
     // Warning Modal State
     const [isWarningModalOpen, setIsWarningModalOpen] = useState(false);
-    const [warningTarget, setWarningTarget] = useState<{ nisn: string, name: string } | null>(null); // null means broadcast to ALL
+    const [warningTarget, setWarningTarget] = useState<{ nisn: string, name: string, class?: string } | null>(null); // null means broadcast to ALL
     const [warningMessage, setWarningMessage] = useState("");
     const [isSending, setIsSending] = useState(false);
 
@@ -62,7 +62,7 @@ export default function ExamMonitorPage({ params: paramsPromise }: { params: Pro
                     }
                 }
 
-                students.sort((a, b) => a.name.localeCompare(b.name));
+                students.sort((a, b) => a.class.localeCompare(b.class) || a.name.localeCompare(b.name));
                 setActiveStudents(students);
                 setLastSync(new Date());
             })
@@ -119,7 +119,7 @@ export default function ExamMonitorPage({ params: paramsPromise }: { params: Pro
 
     const openWarningModal = (student?: ActiveStudent) => {
         if (student) {
-            setWarningTarget({ nisn: student.nisn, name: student.name });
+            setWarningTarget({ nisn: student.nisn, name: student.name, class: student.class });
         } else {
             setWarningTarget(null); // All
         }
@@ -129,7 +129,8 @@ export default function ExamMonitorPage({ params: paramsPromise }: { params: Pro
 
     const filteredStudents = activeStudents.filter(s =>
         s.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        s.nisn.includes(searchQuery)
+        s.nisn.includes(searchQuery) ||
+        s.class.toLowerCase().includes(searchQuery.toLowerCase())
     );
 
     if (!exam) {
@@ -202,7 +203,7 @@ export default function ExamMonitorPage({ params: paramsPromise }: { params: Pro
                     <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
                     <input
                         type="text"
-                        placeholder="Cari nama atau NISN siswa yang sedang aktif..."
+                        placeholder="Cari nama, NISN, atau kelas siswa yang sedang aktif..."
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
                         className="w-full bg-white/60 border border-slate-200 rounded-xl py-3 pl-11 pr-4 text-sm focus:outline-none focus:ring-2 focus:ring-slate-700 focus:border-slate-700 shadow-sm"
@@ -245,7 +246,10 @@ export default function ExamMonitorPage({ params: paramsPromise }: { params: Pro
                                         </div>
                                         <div>
                                             <h3 className="font-bold text-slate-800 text-sm line-clamp-1 pr-4">{student.name}</h3>
-                                            <p className="text-xs text-slate-500 font-mono">{student.nisn}</p>
+                                            <div className="flex items-center gap-2 mt-0.5">
+                                                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-700 bg-slate-100 border border-slate-200 px-1.5 py-0.5 rounded">{student.class}</span>
+                                                <p className="text-xs text-slate-500 font-mono">{student.nisn}</p>
+                                            </div>
                                         </div>
                                     </div>
                                     <div className="flex items-center justify-between mt-4">
@@ -300,7 +304,7 @@ export default function ExamMonitorPage({ params: paramsPromise }: { params: Pro
                                     <label className="block text-sm font-semibold text-slate-700 mb-1">Target</label>
                                     <div className="text-sm bg-slate-100 p-2.5 rounded-lg border border-slate-200">
                                         {warningTarget ? (
-                                            <span className="font-medium text-slate-900">{warningTarget.name} <span className="text-slate-500 font-mono text-xs">({warningTarget.nisn})</span></span>
+                                            <span className="font-medium text-slate-900">{warningTarget.name} {warningTarget.class && <span className="text-slate-500 text-xs">· {warningTarget.class}</span>} <span className="text-slate-500 font-mono text-xs">({warningTarget.nisn})</span></span>
                                         ) : (
                                             <span className="font-bold text-red-600 flex items-center gap-2"><Users className="w-4 h-4" /> SEMUA SISWA AKTIF ({activeStudents.length})</span>
                                         )}
