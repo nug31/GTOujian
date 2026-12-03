@@ -40,6 +40,7 @@ export default function ExamPage({ params: paramsPromise }: { params: Promise<{ 
     const [onshapeLink, setOnshapeLink] = useState("");
     const [submitted, setSubmitted] = useState(false);
     const [countdownMessage, setCountdownMessage] = useState<string | null>(null);
+    const [finalTimeAlert, setFinalTimeAlert] = useState<{ minutes: 5 | 1; message: string } | null>(null);
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [submitError, setSubmitError] = useState<string | null>(null);
     const [submitSuccess, setSubmitSuccess] = useState(false);
@@ -232,17 +233,39 @@ export default function ExamPage({ params: paramsPromise }: { params: Promise<{ 
             playPing();
             setTimeout(() => setCountdownMessage(null), 5000);
         }
-        // 5 Minutes (300s)
-        if (timeLeft === 300) {
-            setCountdownMessage("Waktu Tersisa 5 Menit! Segera Linkkan Onshape Anda!");
-            playPing();
-            setTimeout(() => setCountdownMessage(null), 5000);
+        // Peringatan 5 menit & 1 menit terakhir: jendela yang harus ditutup siswa, muncul sekali per ujian
+        // (juga muncul jika halaman dimuat ulang setelah batas waktunya terlewati)
+        const isTheory = exam?.examType === 'theory';
+        const finalAlerts: { seconds: number; minutes: 5 | 1; message: string }[] = [
+            {
+                seconds: 60, minutes: 1,
+                message: isTheory
+                    ? "Waktu tersisa 1 menit! Kirim jawaban Anda sekarang."
+                    : "Waktu tersisa 1 menit! Tempel link Onshape dan kirim pekerjaan Anda sekarang."
+            },
+            {
+                seconds: 300, minutes: 5,
+                message: isTheory
+                    ? "Waktu tersisa 5 menit! Periksa kembali dan segera kirim jawaban Anda."
+                    : "Waktu tersisa 5 menit! Segera selesaikan dan tempel link Onshape Anda."
+            },
+        ];
+        for (const alertInfo of finalAlerts) {
+            if (timeLeft > 0 && timeLeft <= alertInfo.seconds) {
+                const flagKey = `exam_alert_${params.id}_${alertInfo.minutes}`;
+                let alreadyShown = false;
+                try { alreadyShown = localStorage.getItem(flagKey) === "1"; } catch { /* abaikan */ }
+                if (!alreadyShown) {
+                    try { localStorage.setItem(flagKey, "1"); } catch { /* abaikan */ }
+                    // Peringatan 1 menit menggantikan peringatan 5 menit yang belum ditutup
+                    setFinalTimeAlert({ minutes: alertInfo.minutes, message: alertInfo.message });
+                    playPing();
+                    setTimeout(playPing, 600);
+                }
+                break; // cukup tampilkan peringatan paling mendesak
+            }
         }
-        // 1 Minute (60s)
-        if (timeLeft === 60) {
-            playPing();
-        }
-    }, [timeLeft, examStarted, submitted, isUnlimited]);
+    }, [timeLeft, examStarted, submitted, isUnlimited, exam?.examType, params.id]);
 
     const formatTime = (seconds: number) => {
         const h = Math.floor(seconds / 3600);
@@ -298,6 +321,8 @@ export default function ExamPage({ params: paramsPromise }: { params: Promise<{ 
                 setSubmitSuccess(true);
                 // Cleanup persistence
                 localStorage.removeItem(`exam_start_${params.id}`);
+                localStorage.removeItem(`exam_alert_${params.id}_5`);
+                localStorage.removeItem(`exam_alert_${params.id}_1`);
 
                 // Force fetch specifically before redirect
                 await fetchSubmissions();
@@ -354,6 +379,42 @@ export default function ExamPage({ params: paramsPromise }: { params: Promise<{ 
                                 {countdownMessage}
                             </p>
                         </div>
+                    </motion.div>
+                )}
+            </AnimatePresence>
+
+            {/* ===== FINAL TIME ALERT (5 & 1 MENIT TERAKHIR) ===== */}
+            <AnimatePresence>
+                {finalTimeAlert && !submitted && (
+                    <motion.div
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        className={`fixed inset-0 z-[65] backdrop-blur-sm flex items-center justify-center p-4 ${finalTimeAlert.minutes === 1 ? 'bg-red-950/70' : 'bg-amber-950/50'}`}
+                    >
+                        <motion.div
+                            initial={{ scale: 0.9, y: 20 }}
+                            animate={{ scale: 1, y: 0 }}
+                            exit={{ scale: 0.9, y: 20 }}
+                            className={`bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden border-2 ${finalTimeAlert.minutes === 1 ? 'border-red-500' : 'border-amber-400'}`}
+                        >
+                            <div className={`px-6 py-4 flex items-center gap-3 ${finalTimeAlert.minutes === 1 ? 'bg-red-600' : 'bg-amber-500'}`}>
+                                <Clock className="w-8 h-8 text-white animate-pulse" />
+                                <h2 className="text-xl font-bold text-white tracking-wide">
+                                    {finalTimeAlert.minutes === 1 ? "1 Menit Terakhir!" : "5 Menit Terakhir!"}
+                                </h2>
+                            </div>
+                            <div className="p-6">
+                                <p className="text-slate-800 text-lg font-medium leading-relaxed mb-2">{finalTimeAlert.message}</p>
+                                <p className="text-sm text-slate-500 mb-6">Sisa waktu: <span className="font-mono font-bold text-slate-800">{formatTime(Math.max(0, timeLeft))}</span></p>
+                                <button
+                                    onClick={() => setFinalTimeAlert(null)}
+                                    className="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 px-4 rounded-xl transition-colors"
+                                >
+                                    Saya Mengerti
+                                </button>
+                            </div>
+                        </motion.div>
                     </motion.div>
                 )}
             </AnimatePresence>
