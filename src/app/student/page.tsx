@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { useRouter } from "next/navigation";
 import { Wrench, Clock, FileText, CheckCircle2, ChevronRight, LogOut, RotateCw } from "lucide-react";
 import { useAppStore } from "@/lib/dataStore";
+import { getDurationSeconds, getElapsedSeconds, type ExamPause } from "@/lib/examTime";
 
 export default function StudentDashboard() {
     const router = useRouter();
@@ -40,17 +41,15 @@ export default function StudentDashboard() {
     }, []);
 
     // Sisa waktu (detik) untuk ujian yang sudah dibuka di perangkat ini; null jika belum dibuka / tanpa batas waktu
-    const getRemainingSeconds = (examId: string, duration: string): number | null => {
+    const getRemainingSeconds = (examId: string, duration: string, pauses?: ExamPause[]): number | null => {
         if (now === null) return null;
-        const durationStr = duration.toLowerCase();
-        if (durationStr.includes('tanpa batas waktu')) return null;
+        const totalSeconds = getDurationSeconds(duration);
+        if (totalSeconds === null) return null;
         let stored: string | null = null;
         try { stored = localStorage.getItem(`exam_start_${examId}`); } catch { return null; }
         if (!stored) return null;
-        const num = parseInt(durationStr.replace(/[^0-9]/g, '')) || 120;
-        const totalSeconds = durationStr.includes('jam') ? num * 3600 : num * 60;
-        const elapsed = Math.floor((now - parseInt(stored)) / 1000);
-        return Math.max(0, totalSeconds - elapsed);
+        // Waktu jeda (istirahat) tidak dihitung
+        return Math.max(0, totalSeconds - getElapsedSeconds(parseInt(stored), now, pauses));
     };
 
     const formatRemaining = (sec: number) => {
@@ -203,7 +202,7 @@ export default function StudentDashboard() {
                             .map((exam, index) => {
                                 const submitted = hasSubmitted(exam.id);
                                 const isActive = exam.status === "Aktif" && !submitted;
-                                const remaining = !submitted ? getRemainingSeconds(exam.id, exam.duration) : null;
+                                const remaining = !submitted ? getRemainingSeconds(exam.id, exam.duration, exam.pauses) : null;
 
                                 return (
                                     <motion.div

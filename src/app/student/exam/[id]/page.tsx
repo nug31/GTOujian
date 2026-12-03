@@ -1,11 +1,12 @@
 "use client";
 
-import { useState, useEffect, use } from "react";
+import { useState, useEffect, useRef, use } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useRouter } from "next/navigation";
-import { Wrench, Clock, Info, Link as LinkIcon, AlertCircle, CheckCircle2, Copy, ShieldAlert, BookOpen, ExternalLink, X } from "lucide-react";
+import { Wrench, Clock, Info, Link as LinkIcon, AlertCircle, CheckCircle2, Copy, ShieldAlert, BookOpen, ExternalLink, X, Coffee } from "lucide-react";
 import { useAppStore } from "@/lib/dataStore";
 import { supabase } from "@/lib/supabase";
+import { getDurationSeconds, getActivePause, getElapsedSeconds } from "@/lib/examTime";
 
 export default function ExamPage({ params: paramsPromise }: { params: Promise<{ id: string }> }) {
     const params = use(paramsPromise);
@@ -40,6 +41,7 @@ export default function ExamPage({ params: paramsPromise }: { params: Promise<{ 
     const [onshapeLink, setOnshapeLink] = useState("");
     const [submitted, setSubmitted] = useState(false);
     const [countdownMessage, setCountdownMessage] = useState<string | null>(null);
+    const prevTimeLeftRef = useRef<number | null>(null);
     const [finalTimeAlert, setFinalTimeAlert] = useState<{ minutes: 5 | 1; message: string } | null>(null);
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [submitError, setSubmitError] = useState<string | null>(null);
@@ -48,57 +50,58 @@ export default function ExamPage({ params: paramsPromise }: { params: Promise<{ 
     // Theory Answers
     const [answers, setAnswers] = useState<Record<string, string>>({});
 
+    // Jeda ujian (istirahat) diatur pengawas; waktu jeda tidak mengurangi sisa waktu
+    const pauses = exam?.pauses;
+    const activePause = getActivePause(pauses);
+    const isPaused = !!activePause;
+    const [startTime, setStartTime] = useState<number | null>(null);
+
     // Set duration and handle persistence
     useEffect(() => {
-        if (exam) {
-            const durationStr = exam.duration.toLowerCase();
-            if (durationStr.includes('tanpa batas waktu')) {
-                setIsUnlimited(true);
-                setTimeLeft(999999); // Dummy large value
-                setExamStarted(true); // Pre-start logic for unlimited if needed
-            } else {
-                let totalSeconds = 7200; // Default 2 hours
-                const num = parseInt(durationStr.replace(/[^0-9]/g, '')) || 120; // Extract number
-
-                if (durationStr.includes('jam')) {
-                    totalSeconds = num * 3600; // e.g. "2 Jam" -> 7200 sec
-                } else if (durationStr.includes('menit')) {
-                    totalSeconds = num * 60; // e.g. "120 Menit" -> 7200 sec
-                } else {
-                    totalSeconds = num * 60; // Fallback to minutes
-                }
-
-                const startTimeKey = `exam_start_${params.id}`;
-                const storedStartTime = localStorage.getItem(startTimeKey);
-
-                if (storedStartTime) {
-                    const startTime = parseInt(storedStartTime);
-                    const now = Date.now();
-                    const elapsedSeconds = Math.floor((now - startTime) / 1000);
-                    const remaining = totalSeconds - elapsedSeconds;
-
-                    if (remaining > 0) {
-                        setTimeLeft(remaining);
-                        setExamStarted(true);
-                    } else {
-                        setTimeLeft(0);
-                        setExamStarted(true);
-                    }
-                } else {
-                    setTimeLeft(totalSeconds);
-                }
-            }
+        if (!exam) return;
+        const totalSeconds = getDurationSeconds(exam.duration);
+        if (totalSeconds === null) {
+            setIsUnlimited(true);
+            setTimeLeft(999999); // Dummy large value
+            setExamStarted(true); // Pre-start logic for unlimited if needed
+            return;
         }
-    }, [exam, params.id]);
+        const storedStartTime = localStorage.getItem(`exam_start_${params.id}`);
+        if (storedStartTime) {
+            setStartTime(parseInt(storedStartTime));
+            setExamStarted(true);
+        } else {
+            setTimeLeft(totalSeconds);
+        }
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [exam?.id, exam?.duration, params.id]);
 
-    // Timer — only runs after exam started and not unlimited
+    // Timer — dihitung ulang dari waktu mulai dikurangi waktu jeda, sehingga tetap benar setelah reload/jeda
     useEffect(() => {
-        if (!examStarted || timeLeft <= 0 || submitted || isUnlimited) return;
-        const timer = setInterval(() => {
-            setTimeLeft((prev) => prev - 1);
-        }, 1000);
+        if (!exam || isUnlimited || startTime === null || submitted) return;
+        const totalSeconds = getDurationSeconds(exam.duration);
+        if (totalSeconds === null) return;
+        const tick = () => setTimeLeft(Math.max(0, totalSeconds - getElapsedSeconds(startTime, Date.now(), pauses)));
+        tick();
+        const timer = setInterval(tick, 1000);
         return () => clearInterval(timer);
-    }, [examStarted, timeLeft, submitted, isUnlimited]);
+    }, [exam?.duration, isUnlimited, startTime, submitted, pauses]);
+
+    // Status jeda: cek ulang berkala (cadangan jika siaran realtime terlewat)
+    useEffect(() => {
+        if (!examStarted || submitted || !exam?.id) return;
+        const examId = exam.id;
+        const refresh = async () => {
+            const { data, error } = await supabase.from('exams').select('pauses').eq('id', examId).single();
+            if (error || !Array.isArray(data?.pauses)) return;
+            const fresh = data.pauses;
+            useAppStore.setState(state => ({
+                exams: state.exams.map(e => e.id === examId && JSON.stringify(e.pauses) !== JSON.stringify(fresh) ? { ...e, pauses: fresh } : e)
+            }));
+        };
+        const poll = setInterval(refresh, 20000);
+        return () => clearInterval(poll);
+    }, [examStarted, submitted, exam?.id]);
 
     // Anti-navigation: warn on refresh/close
     useEffect(() => {
@@ -135,6 +138,19 @@ export default function ExamPage({ params: paramsPromise }: { params: Promise<{ 
                 if (!payload.payload.targetNisn || payload.payload.targetNisn === nisnKey) {
                     setLiveWarning(payload.payload.message);
                 }
+            }
+        );
+
+        // Jeda / lanjut dari pengawas
+        channel.on(
+            'broadcast',
+            { event: 'pause' },
+            (payload) => {
+                const fresh = payload.payload?.pauses;
+                if (!Array.isArray(fresh)) return;
+                useAppStore.setState(state => ({
+                    exams: state.exams.map(e => e.id === exam.id ? { ...e, pauses: fresh } : e)
+                }));
             }
         );
 
@@ -227,8 +243,11 @@ export default function ExamPage({ params: paramsPromise }: { params: Promise<{ 
             }
         };
 
-        // 10 Minutes (600s)
-        if (timeLeft === 600) {
+        // 10 Minutes (600s) — saat waktu melewati batas 10 menit
+        const prevTimeLeft = prevTimeLeftRef.current;
+        prevTimeLeftRef.current = timeLeft;
+        // (lompatan besar = baru dimuat ulang, bukan hitungan berjalan → tidak perlu banner)
+        if (prevTimeLeft !== null && prevTimeLeft > 600 && timeLeft <= 600 && timeLeft > 0 && prevTimeLeft - timeLeft <= 5) {
             setCountdownMessage("Waktu Tersisa 10 Menit! Segera Selesaikan Pekerjaan Anda.");
             playPing();
             setTimeout(() => setCountdownMessage(null), 5000);
@@ -281,7 +300,9 @@ export default function ExamPage({ params: paramsPromise }: { params: Promise<{ 
 
         // Persist start time
         const startTimeKey = `exam_start_${params.id}`;
-        localStorage.setItem(startTimeKey, Date.now().toString());
+        const startedAt = Date.now();
+        localStorage.setItem(startTimeKey, startedAt.toString());
+        setStartTime(startedAt);
 
         setExamStarted(true);
     };
@@ -379,6 +400,45 @@ export default function ExamPage({ params: paramsPromise }: { params: Promise<{ 
                                 {countdownMessage}
                             </p>
                         </div>
+                    </motion.div>
+                )}
+            </AnimatePresence>
+
+            {/* ===== PAUSE OVERLAY (ISTIRAHAT) ===== */}
+            <AnimatePresence>
+                {isPaused && examStarted && !submitted && (
+                    <motion.div
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        className="fixed inset-0 z-[80] bg-slate-900/60 backdrop-blur-md flex items-center justify-center p-4"
+                    >
+                        <motion.div
+                            initial={{ scale: 0.9, y: 20 }}
+                            animate={{ scale: 1, y: 0 }}
+                            exit={{ scale: 0.9, y: 20 }}
+                            className="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden border-2 border-amber-300 text-center"
+                        >
+                            <div className="bg-amber-500 px-6 py-5 flex flex-col items-center gap-2">
+                                <div className="w-14 h-14 rounded-full bg-white/20 flex items-center justify-center">
+                                    <Coffee className="w-8 h-8 text-white" />
+                                </div>
+                                <h2 className="text-xl font-bold text-white tracking-wide">Ujian Dijeda — Istirahat</h2>
+                            </div>
+                            <div className="p-6">
+                                <p className="text-slate-700 font-medium leading-relaxed mb-4">
+                                    Waktu ujian Anda berhenti dan tidak berkurang selama istirahat. Tunggu sampai pengawas melanjutkan ujian.
+                                </p>
+                                {!isUnlimited && (
+                                    <div className="inline-flex items-center gap-2 bg-slate-100 border border-slate-200 rounded-xl px-4 py-2">
+                                        <Clock className="w-4 h-4 text-slate-500" />
+                                        <span className="text-sm text-slate-500">Sisa waktu:</span>
+                                        <span className="font-mono font-bold text-slate-800">{formatTime(Math.max(0, timeLeft))}</span>
+                                    </div>
+                                )}
+                                <p className="text-xs text-slate-400 mt-4">Jangan tutup halaman ini. Pekerjaan Anda di Onshape tetap aman.</p>
+                            </div>
+                        </motion.div>
                     </motion.div>
                 )}
             </AnimatePresence>

@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { supabase } from './supabase';
+import type { ExamPause } from './examTime';
 
 export interface Exam {
     id: string;
@@ -15,6 +16,7 @@ export interface Exam {
     isFinalExam?: boolean;
     examType?: 'practice' | 'theory';
     questions?: any[]; // JSON array of questions
+    pauses?: ExamPause[]; // Riwayat jeda ujian (istirahat)
 }
 
 export interface Submission {
@@ -62,6 +64,7 @@ interface AppState {
     deleteSubmission: (id: string) => Promise<void>;
     fetchAvailableClasses: () => Promise<{ data: string[] | null, error: any }>;
     subscribeSubmissions: () => () => void;
+    setExamPaused: (id: string, paused: boolean) => Promise<{ success: boolean; pauses?: ExamPause[]; error?: string }>;
 }
 
 export const useAppStore = create<AppState>((set, get) => ({
@@ -93,7 +96,8 @@ export const useAppStore = create<AppState>((set, get) => ({
                 parentExamId: item.parent_exam_id,
                 isFinalExam: item.is_final_exam,
                 examType: item.exam_type,
-                questions: item.questions
+                questions: item.questions,
+                pauses: Array.isArray(item.pauses) ? item.pauses : []
             }));
             set({ exams: mappedExams });
         }
@@ -310,5 +314,39 @@ export const useAppStore = create<AppState>((set, get) => ({
         return () => {
             supabase.removeChannel(channel);
         };
+    },
+
+    // Jeda / lanjutkan ujian. Membaca data terbaru dulu agar dua pengawas tidak saling menimpa.
+    setExamPaused: async (id, paused) => {
+        const { data, error: readError } = await supabase
+            .from('exams')
+            .select('pauses')
+            .eq('id', id)
+            .single();
+        if (readError) {
+            console.error('Error reading exam pauses:', readError);
+            return { success: false, error: readError.message };
+        }
+
+        const pauses: ExamPause[] = Array.isArray(data?.pauses) ? [...data.pauses] : [];
+        const last = pauses[pauses.length - 1];
+        const isPaused = !!last && last.end === null;
+        const now = Date.now();
+
+        if (paused && !isPaused) pauses.push({ start: now, end: null });
+        else if (!paused && isPaused) pauses[pauses.length - 1] = { ...last, end: now };
+        else return { success: true, pauses }; // sudah dalam keadaan yang diminta
+
+        const { error } = await supabase
+            .from('exams')
+            .update({ pauses })
+            .eq('id', id);
+        if (error) {
+            console.error('Error updating exam pauses:', error);
+            return { success: false, error: error.message };
+        }
+
+        set({ exams: get().exams.map(e => e.id === id ? { ...e, pauses } : e) });
+        return { success: true, pauses };
     }
 }));

@@ -2,11 +2,11 @@
 
 import { useState, useEffect, use } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, Users, AlertCircle, Send, Loader2, Search, X, RotateCw, Clock, Hourglass } from "lucide-react";
+import { ArrowLeft, Users, AlertCircle, Send, Loader2, Search, X, RotateCw, Clock, Hourglass, Pause, Play, Coffee } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useAppStore } from "@/lib/dataStore";
 import { supabase } from "@/lib/supabase";
-import { getDurationSeconds, formatSeconds } from "@/lib/examTime";
+import { getDurationSeconds, formatSeconds, getActivePause, getElapsedSeconds, type ExamPause } from "@/lib/examTime";
 
 interface ActiveStudent {
     nisn: string;
@@ -19,7 +19,7 @@ interface ActiveStudent {
 export default function ExamMonitorPage({ params: paramsPromise }: { params: Promise<{ id: string }> }) {
     const params = use(paramsPromise);
     const router = useRouter();
-    const { exams, fetchExams } = useAppStore();
+    const { exams, fetchExams, setExamPaused } = useAppStore();
     const exam = exams.find(e => e.id === params.id);
 
     const [activeStudents, setActiveStudents] = useState<ActiveStudent[]>([]);
@@ -34,6 +34,7 @@ export default function ExamMonitorPage({ params: paramsPromise }: { params: Pro
         return () => clearInterval(timer);
     }, []);
     const [lastSync, setLastSync] = useState<Date | null>(null);
+    const [isTogglingPause, setIsTogglingPause] = useState(false);
 
     // Warning Modal State
     const [isWarningModalOpen, setIsWarningModalOpen] = useState(false);
@@ -49,10 +50,19 @@ export default function ExamMonitorPage({ params: paramsPromise }: { params: Pro
 
         if (channel) channel.unsubscribe();
 
-        const roomName = `exam-${exam.id}`;
+        const roomExamId = exam.id;
+        const roomName = `exam-${roomExamId}`;
         const newChannel = supabase.channel(roomName);
 
         newChannel
+            // Jeda/lanjut dari pengawas lain: perbarui data ujian di layar ini
+            .on('broadcast', { event: 'pause' }, (payload: any) => {
+                const pauses = payload?.payload?.pauses;
+                if (!Array.isArray(pauses)) return;
+                useAppStore.setState(state => ({
+                    exams: state.exams.map(e => e.id === roomExamId ? { ...e, pauses } : e)
+                }));
+            })
             .on('presence', { event: 'sync' }, () => {
                 const newState = newChannel.presenceState();
                 console.log("Sync Presence:", newState);
@@ -97,6 +107,28 @@ export default function ExamMonitorPage({ params: paramsPromise }: { params: Pro
             if (channel) channel.unsubscribe();
         };
     }, [exam]);
+
+    const activePause = getActivePause(exam?.pauses);
+
+    const handleTogglePause = async () => {
+        if (!exam || isTogglingPause) return;
+        const willPause = !activePause;
+        if (willPause && !confirm("Jeda ujian ini untuk istirahat?\n\nWaktu semua siswa akan berhenti dan layar ujian mereka ditutup sampai ujian dilanjutkan.")) return;
+
+        setIsTogglingPause(true);
+        const result = await setExamPaused(exam.id, willPause);
+        if (result.success && result.pauses) {
+            // Beri tahu siswa & pengawas lain secara langsung
+            try {
+                await channel?.send({ type: 'broadcast', event: 'pause', payload: { pauses: result.pauses } });
+            } catch (err) {
+                console.error("Failed to broadcast pause:", err);
+            }
+        } else {
+            alert(`Gagal ${willPause ? "menjeda" : "melanjutkan"} ujian: ${result.error || "kesalahan tidak diketahui"}.\n\nPastikan migration_v12_exam_pauses.sql sudah dijalankan di Supabase.`);
+        }
+        setIsTogglingPause(false);
+    };
 
     const handleSendWarning = async (e: React.FormEvent) => {
         e.preventDefault();
@@ -172,7 +204,7 @@ export default function ExamMonitorPage({ params: paramsPromise }: { params: Pro
 
                 {/* Header */}
                 <div className="bg-white/60 backdrop-blur-xl rounded-2xl shadow-sm border border-white/70 p-6 mb-6">
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                         <div className="flex items-center gap-4">
                             <button
                                 onClick={() => router.back()}
@@ -198,7 +230,17 @@ export default function ExamMonitorPage({ params: paramsPromise }: { params: Pro
                             </div>
                         </div>
 
-                        <div className="flex items-center gap-3">
+                        <div className="flex flex-wrap items-center gap-2 sm:gap-3 [&_button]:whitespace-nowrap [&>div]:whitespace-nowrap">
+                            <button
+                                onClick={handleTogglePause}
+                                disabled={isTogglingPause}
+                                className={`px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 border transition-colors disabled:opacity-50 disabled:cursor-not-allowed ${activePause
+                                    ? "bg-green-600 hover:bg-green-700 text-white border-green-600"
+                                    : "bg-amber-100 hover:bg-amber-200 text-amber-800 border-amber-200"}`}
+                            >
+                                {isTogglingPause ? <Loader2 className="w-4 h-4 animate-spin" /> : activePause ? <Play className="w-4 h-4" /> : <Pause className="w-4 h-4" />}
+                                {activePause ? "Lanjutkan Ujian" : "Jeda (Istirahat)"}
+                            </button>
                             <button
                                 onClick={() => initChannel()}
                                 className="p-2 text-slate-400 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition-all flex items-center gap-2 border border-transparent hover:border-slate-200 group"
@@ -222,6 +264,23 @@ export default function ExamMonitorPage({ params: paramsPromise }: { params: Pro
                         </div>
                     </div>
                 </div>
+
+                {/* Paused Banner */}
+                {activePause && (
+                    <div className="bg-amber-50 border border-amber-200 rounded-2xl p-4 mb-6 flex items-center gap-3">
+                        <div className="w-10 h-10 rounded-full bg-amber-100 flex items-center justify-center flex-shrink-0">
+                            <Coffee className="w-5 h-5 text-amber-700" />
+                        </div>
+                        <div>
+                            <p className="font-bold text-amber-900 text-sm">Ujian sedang dijeda (istirahat)</p>
+                            <p className="text-xs text-amber-700">
+                                Dijeda sejak {new Date(activePause.start).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })}
+                                {now !== null && <> · sudah {formatSeconds(Math.max(0, Math.floor((now - activePause.start) / 1000)))}</>}
+                                . Waktu siswa berhenti dan tidak berkurang selama jeda.
+                            </p>
+                        </div>
+                    </div>
+                )}
 
                 {/* Search Bar */}
                 <div className="relative mb-6">
@@ -311,7 +370,7 @@ export default function ExamMonitorPage({ params: paramsPromise }: { params: Pro
                                                 <div className="text-[11px] text-slate-400 italic mb-1">Waktu mulai belum terkirim (siswa perlu memuat ulang halaman ujian)</div>
                                             );
                                         }
-                                        const elapsed = Math.max(0, Math.floor((now - student.startedAt) / 1000));
+                                        const elapsed = getElapsedSeconds(student.startedAt, now, exam.pauses as ExamPause[] | undefined);
                                         const remaining = totalSeconds === null ? null : Math.max(0, totalSeconds - elapsed);
                                         const isLow = remaining !== null && remaining < 600;
                                         return (
