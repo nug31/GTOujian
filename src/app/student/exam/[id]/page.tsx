@@ -140,7 +140,14 @@ export default function ExamPage({ params: paramsPromise }: { params: Promise<{ 
         // Function to track presence
         const trackPresence = async () => {
             try {
+                // Waktu mulai ujian, agar pengawas bisa melihat lama pengerjaan & sisa waktu
+                let startedAt: number | null = null;
+                try {
+                    const stored = localStorage.getItem(`exam_start_${exam.id}`);
+                    if (stored) startedAt = parseInt(stored);
+                } catch { /* localStorage tidak tersedia */ }
                 await channel.track({
+                    startedAt,
                     name: userInfo.name,
                     nisn: nisnKey,
                     class: userInfo.class,

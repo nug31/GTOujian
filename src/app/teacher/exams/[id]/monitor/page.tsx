@@ -2,16 +2,18 @@
 
 import { useState, useEffect, use } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, Users, AlertCircle, Send, Loader2, Search, X, RotateCw } from "lucide-react";
+import { ArrowLeft, Users, AlertCircle, Send, Loader2, Search, X, RotateCw, Clock, Hourglass } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useAppStore } from "@/lib/dataStore";
 import { supabase } from "@/lib/supabase";
+import { getDurationSeconds, formatSeconds } from "@/lib/examTime";
 
 interface ActiveStudent {
     nisn: string;
     name: string;
     class: string;
     onlineAt: string;
+    startedAt: number | null;
 }
 
 export default function ExamMonitorPage({ params: paramsPromise }: { params: Promise<{ id: string }> }) {
@@ -23,6 +25,14 @@ export default function ExamMonitorPage({ params: paramsPromise }: { params: Pro
     const [activeStudents, setActiveStudents] = useState<ActiveStudent[]>([]);
     const [searchQuery, setSearchQuery] = useState("");
     const [classFilter, setClassFilter] = useState("all");
+    // Jam berjalan untuk lama pengerjaan & sisa waktu (null sampai di browser)
+    const [now, setNow] = useState<number | null>(null);
+
+    useEffect(() => {
+        setNow(Date.now());
+        const timer = setInterval(() => setNow(Date.now()), 1000);
+        return () => clearInterval(timer);
+    }, []);
     const [lastSync, setLastSync] = useState<Date | null>(null);
 
     // Warning Modal State
@@ -57,7 +67,8 @@ export default function ExamMonitorPage({ params: paramsPromise }: { params: Pro
                                 nisn: presenceData.nisn || "N/A",
                                 name: presenceData.name || "Unknown",
                                 class: presenceData.class || "N/A",
-                                onlineAt: presenceData.onlineAt || new Date().toISOString()
+                                onlineAt: presenceData.onlineAt || new Date().toISOString(),
+                                startedAt: typeof presenceData.startedAt === "number" ? presenceData.startedAt : null
                             });
                         }
                     }
@@ -130,6 +141,8 @@ export default function ExamMonitorPage({ params: paramsPromise }: { params: Pro
         setWarningMessage("");
         setIsWarningModalOpen(true);
     };
+
+    const totalSeconds = exam ? getDurationSeconds(exam.duration) : null;
 
     const classCounts = activeStudents.reduce<Record<string, number>>((acc, s) => {
         acc[s.class] = (acc[s.class] || 0) + 1;
@@ -291,7 +304,32 @@ export default function ExamMonitorPage({ params: paramsPromise }: { params: Pro
                                             </div>
                                         </div>
                                     </div>
-                                    <div className="flex items-center justify-between mt-4">
+                                    {(() => {
+                                        if (now === null) return null;
+                                        if (student.startedAt === null) {
+                                            return (
+                                                <div className="text-[11px] text-slate-400 italic mb-1">Waktu mulai belum terkirim (siswa perlu memuat ulang halaman ujian)</div>
+                                            );
+                                        }
+                                        const elapsed = Math.max(0, Math.floor((now - student.startedAt) / 1000));
+                                        const remaining = totalSeconds === null ? null : Math.max(0, totalSeconds - elapsed);
+                                        const isLow = remaining !== null && remaining < 600;
+                                        return (
+                                            <div className="grid grid-cols-2 gap-2 mb-1">
+                                                <div className="bg-slate-100/80 border border-slate-200 rounded-lg px-2.5 py-1.5">
+                                                    <div className="text-[9px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1"><Clock className="w-3 h-3" /> Dikerjakan</div>
+                                                    <div className="font-mono tabular-nums text-sm font-bold text-slate-800">{formatSeconds(elapsed)}</div>
+                                                </div>
+                                                <div className={`rounded-lg px-2.5 py-1.5 border ${remaining === 0 ? "bg-red-100 border-red-200" : isLow ? "bg-red-50 border-red-200" : "bg-slate-100/80 border-slate-200"}`}>
+                                                    <div className={`text-[9px] font-bold uppercase tracking-wider flex items-center gap-1 ${isLow ? "text-red-500" : "text-slate-400"}`}><Hourglass className="w-3 h-3" /> Sisa Waktu</div>
+                                                    <div className={`font-mono tabular-nums text-sm font-bold ${isLow ? "text-red-600" : "text-slate-800"}`}>
+                                                        {remaining === null ? "Tanpa batas" : remaining === 0 ? "Habis" : formatSeconds(remaining)}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        );
+                                    })()}
+                                    <div className="flex items-center justify-between mt-3">
                                         <div className="text-[10px] text-slate-400 bg-slate-100 px-2 py-1 rounded inline-block">
                                             Online dari {new Date(student.onlineAt).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })}
                                         </div>
