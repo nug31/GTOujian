@@ -22,6 +22,7 @@ export default function ExamMonitorPage({ params: paramsPromise }: { params: Pro
 
     const [activeStudents, setActiveStudents] = useState<ActiveStudent[]>([]);
     const [searchQuery, setSearchQuery] = useState("");
+    const [classFilter, setClassFilter] = useState("all");
     const [lastSync, setLastSync] = useState<Date | null>(null);
 
     // Warning Modal State
@@ -93,14 +94,17 @@ export default function ExamMonitorPage({ params: paramsPromise }: { params: Pro
         setIsSending(true);
 
         try {
-            await channel.send({
-                type: 'broadcast',
-                event: 'warning',
-                payload: {
-                    message: warningMessage.trim(),
-                    targetNisn: warningTarget ? warningTarget.nisn : null // null = all active
+            const message = warningMessage.trim();
+            if (warningTarget) {
+                await channel.send({ type: 'broadcast', event: 'warning', payload: { message, targetNisn: warningTarget.nisn } });
+            } else if (classFilter !== "all") {
+                // Peringatan per kelas: kirim ke tiap siswa di kelas tersebut
+                for (const s of studentsInClass) {
+                    await channel.send({ type: 'broadcast', event: 'warning', payload: { message, targetNisn: s.nisn } });
                 }
-            });
+            } else {
+                await channel.send({ type: 'broadcast', event: 'warning', payload: { message, targetNisn: null } }); // null = semua siswa aktif
+            }
 
             // Reset after sending
             setTimeout(() => {
@@ -127,7 +131,15 @@ export default function ExamMonitorPage({ params: paramsPromise }: { params: Pro
         setIsWarningModalOpen(true);
     };
 
-    const filteredStudents = activeStudents.filter(s =>
+    const classCounts = activeStudents.reduce<Record<string, number>>((acc, s) => {
+        acc[s.class] = (acc[s.class] || 0) + 1;
+        return acc;
+    }, {});
+    const classOptions = Object.keys(classCounts).sort((a, b) => a.localeCompare(b));
+    // Kelas yang dipilih tapi siswanya sudah offline tetap dipakai sebagai filter (hasil kosong)
+    const studentsInClass = classFilter === "all" ? activeStudents : activeStudents.filter(s => s.class === classFilter);
+
+    const filteredStudents = studentsInClass.filter(s =>
         s.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
         s.nisn.includes(searchQuery) ||
         s.class.toLowerCase().includes(searchQuery.toLowerCase())
@@ -184,15 +196,15 @@ export default function ExamMonitorPage({ params: paramsPromise }: { params: Pro
                             </button>
                             <div className="bg-slate-100 text-slate-900 px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 border border-slate-200">
                                 <Users className="w-4 h-4" />
-                                {activeStudents.length} Siswa Aktif
+                                {studentsInClass.length} Siswa Aktif
                             </div>
                             <button
                                 onClick={() => openWarningModal()}
-                                disabled={activeStudents.length === 0}
+                                disabled={studentsInClass.length === 0}
                                 className="bg-red-100 hover:bg-red-200 text-red-700 px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 border border-red-200 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                             >
                                 <AlertCircle className="w-4 h-4" />
-                                Peringatkan Semua
+                                {classFilter === "all" ? "Peringatkan Semua" : `Peringatkan ${classFilter}`}
                             </button>
                         </div>
                     </div>
@@ -210,6 +222,31 @@ export default function ExamMonitorPage({ params: paramsPromise }: { params: Pro
                     />
                 </div>
 
+                {/* Class Filter */}
+                {activeStudents.length > 0 && (
+                    <div className="flex flex-wrap items-center gap-2 mb-6">
+                        <span className="text-xs font-bold text-slate-500 uppercase tracking-wider mr-1">Kelas:</span>
+                        {[{ key: "all", label: "Semua Kelas", count: activeStudents.length },
+                          ...classOptions.map(c => ({ key: c, label: c, count: classCounts[c] }))].map(opt => (
+                            <button
+                                key={opt.key}
+                                onClick={() => setClassFilter(opt.key)}
+                                className={`px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors flex items-center gap-1.5 ${classFilter === opt.key
+                                    ? "bg-slate-900 text-white border-slate-900"
+                                    : "bg-white/60 text-slate-600 border-slate-200 hover:bg-white"}`}
+                            >
+                                {opt.label}
+                                <span className={`text-[10px] px-1.5 rounded ${classFilter === opt.key ? "bg-white/20" : "bg-slate-100"}`}>{opt.count}</span>
+                            </button>
+                        ))}
+                        {classFilter !== "all" && !classCounts[classFilter] && (
+                            <button onClick={() => setClassFilter(classFilter)} className="px-3 py-1.5 rounded-lg text-xs font-bold border bg-slate-900 text-white border-slate-900">
+                                {classFilter} <span className="text-[10px] px-1.5 rounded bg-white/20">0</span>
+                            </button>
+                        )}
+                    </div>
+                )}
+
                 {/* Active Students Grid */}
                 {activeStudents.length === 0 ? (
                     <div className="bg-white/60 backdrop-blur-xl rounded-2xl border border-white/70 p-12 text-center shadow-sm">
@@ -221,7 +258,9 @@ export default function ExamMonitorPage({ params: paramsPromise }: { params: Pro
                     </div>
                 ) : filteredStudents.length === 0 ? (
                     <div className="text-center py-12 text-slate-500">
-                        Tidak ada siswa yang cocok dengan pencarian "{searchQuery}"
+                        {searchQuery
+                            ? <>Tidak ada siswa yang cocok dengan pencarian &quot;{searchQuery}&quot;</>
+                            : <>Tidak ada siswa aktif di kelas {classFilter}</>}
                     </div>
                 ) : (
                     <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -306,7 +345,7 @@ export default function ExamMonitorPage({ params: paramsPromise }: { params: Pro
                                         {warningTarget ? (
                                             <span className="font-medium text-slate-900">{warningTarget.name} {warningTarget.class && <span className="text-slate-500 text-xs">· {warningTarget.class}</span>} <span className="text-slate-500 font-mono text-xs">({warningTarget.nisn})</span></span>
                                         ) : (
-                                            <span className="font-bold text-red-600 flex items-center gap-2"><Users className="w-4 h-4" /> SEMUA SISWA AKTIF ({activeStudents.length})</span>
+                                            <span className="font-bold text-red-600 flex items-center gap-2"><Users className="w-4 h-4" /> {classFilter === "all" ? "SEMUA SISWA AKTIF" : `SEMUA SISWA ${classFilter}`} ({studentsInClass.length})</span>
                                         )}
                                     </div>
                                 </div>
